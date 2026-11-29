@@ -64,7 +64,6 @@ function footer() {
         <li>Open to commissions</li>
         <li>and collaborations</li></ul></div>
     </div>
-    <div class="footer__word">Alibek Atahanov</div>
     <div class="footer__bar">
       <a class="logo" href="index.html">
         <span class="logo__name">Alibek Atahanov</span>
@@ -78,6 +77,13 @@ function footer() {
 
 document.body.insertAdjacentHTML("afterbegin", header());
 document.body.insertAdjacentHTML("beforeend", footer());
+
+// Il footer è fisso sotto alla pagina: lascio in fondo lo spazio esatto per scoprirlo
+const footerEl = document.querySelector(".footer");
+const fitFooter = () => document.documentElement.style.setProperty("--footer-h", footerEl.offsetHeight + "px");
+fitFooter();
+addEventListener("resize", fitFooter);
+document.fonts && document.fonts.ready.then(fitFooter);
 
 /* ==========================================================================
    Orologio (ora italiana)
@@ -152,47 +158,17 @@ document.querySelectorAll(".fade").forEach(el => io.observe(el));
    HOME: immagini sparse che seguono leggermente il mouse
    ========================================================================== */
 function initHome() {
-  const hero = document.querySelector(".hero");
-  // x, y in % dell'hero; w in vw; r = altezza/larghezza; d = profondità; f = davanti alla scritta
-  const TILES = [
-    { x: 0,    y: 8.7,  w: 15.1, r: 1.34, d: 0.6 },
-    { x: 24.2, y: 2.1,  w: 11.5, r: 1.25, d: 1.2 },
-    { x: 44.5, y: -8.4, w: 15,   r: 1.12, d: 0.8 },
-    { x: 66.3, y: 2.1,  w: 11.5, r: 1.25, d: 1.4 },
-    { x: 84.7, y: 9.6,  w: 15.3, r: 1.25, d: 0.7, f: true },
-    { x: 29,   y: 39.1, w: 18,   r: 1.25, d: 1.0, f: true },
-    { x: 56.4, y: 53.5, w: 11.3, r: 1.26, d: 1.6, f: true },
-    { x: 4.7,  y: 59.6, w: 16.5, r: 1.25, d: 0.9 },
-    { x: 76.5, y: 56.7, w: 17.1, r: 1.33, d: 1.1, f: true },
+  // Una sola riga di immagini che scorre lentamente.
+  // h = altezza in vh, r = larghezza/altezza: misure diverse ma bilanciate.
+  const SIZES = [
+    { h: 44, r: 0.8 }, { h: 34, r: 1.3 }, { h: 50, r: 0.75 }, { h: 38, r: 0.8 },
+    { h: 32, r: 1.4 }, { h: 46, r: 0.8 }, { h: 36, r: 1 },    { h: 48, r: 0.75 },
+    { h: 34, r: 1.25 }, { h: 42, r: 0.8 }, { h: 38, r: 1.1 }, { h: 46, r: 0.78 },
   ];
-  const tiles = TILES.map((t, i) => {
-    const el = document.createElement("div");
-    el.className = "tile" + (t.f ? " tile--front" : "");
-    Object.assign(el.style, { left: t.x + "%", top: t.y + "%", background: allColors[i % allColors.length] });
-    hero.appendChild(el);
-    return { el, d: t.d, t };
-  });
-  // sul telefono le immagini sono più grandi, altrimenti diventano francobolli
-  function sizeTiles() {
-    const k = innerWidth < 800 ? 2 : 1;
-    tiles.forEach(({ el, t }) => Object.assign(el.style, { width: t.w * k + "vw", height: t.w * t.r * k + "vw" }));
-  }
-  sizeTiles();
-  addEventListener("resize", sizeTiles);
-  hero.addEventListener("mousemove", e => {
-    const r = hero.getBoundingClientRect();
-    const mx = (e.clientX - r.left) / r.width - 0.5;
-    const my = (e.clientY - r.top) / r.height - 0.5;
-    tiles.forEach(({ el, d }) => (el.style.transform = `translate(${-mx * 26 * d}px, ${-my * 26 * d}px)`));
-  });
-  hero.addEventListener("mouseleave", () => tiles.forEach(({ el }) => (el.style.transform = "")));
-
-  // nomi clienti (segnaposto)
-  const row = document.querySelector("[data-clients]");
-  if (row) {
-    const names = Array.from({ length: 6 }, (_, i) => `<span class="client">Client ${String(i + 1).padStart(2, "0")}</span>`).join("");
-    row.innerHTML = `<div class="marquee__track">${names}${names}</div>`;
-  }
+  const items = SIZES.map((s, i) =>
+    `<div class="hero__item" style="height:calc(${s.h}vh * var(--k));width:calc(${s.h * s.r}vh * var(--k));background:${allColors[i % allColors.length]}"></div>`).join("");
+  // contenuto duplicato per un loop senza salti
+  document.querySelector("[data-hero-row]").innerHTML = `<div class="marquee__track">${items}${items}</div>`;
 }
 
 /* ==========================================================================

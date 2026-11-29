@@ -37,7 +37,7 @@ main {
   z-index: 1;
   background: var(--white);
   padding-top: var(--header-h);
-  margin-bottom: 100vh;
+  margin-bottom: var(--footer-h, 340px); /* altezza del footer, calcolata in main.js */
 }
 
 /* ==========================================================================
@@ -89,26 +89,14 @@ main {
   color: var(--white);
   overflow: hidden;
 }
-.hero__word {
-  position: absolute; left: 50%; top: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 2;
-  font-family: var(--serif);
-  font-variation-settings: "opsz" 60;
-  font-weight: 300;
-  font-size: clamp(28px, 3.2vw, 48px); /* stessa misura del testo "is a spatial designer..." */
-  letter-spacing: -0.045em;
-  line-height: 1;
-  white-space: nowrap;
-  pointer-events: none;
+.hero__row {
+  position: absolute; inset: 0 0 56px 0;
+  display: flex; align-items: center;
+  overflow: hidden;
 }
-.tile {
-  position: absolute;
-  z-index: 1;
-  will-change: transform;
-  transition: transform 1.2s var(--ease);
-}
-.tile--front { z-index: 1; } /* con il nome piccolo, nessun tassello ci passa sopra */
+.hero__row .marquee__track { align-items: center; gap: 1.4vw; animation-duration: 110s; }
+.hero__item { flex: none; }
+.hero { --k: .82; } /* scala generale dei riquadri */
 .hero__foot {
   position: absolute; left: var(--pad); right: var(--pad); bottom: 18px;
   z-index: 4;
@@ -169,8 +157,7 @@ main {
 .marquee--short .marquee__item { aspect-ratio: 1 / 1.2; width: 10.2vw; }
 @keyframes slide { to { transform: translateX(-50%); } }
 
-/* Loghi / nomi clienti */
-.clients { padding: 120px var(--pad) 90px; text-align: center; }
+
 .label {
   font-family: var(--label);
   font-weight: 500;
@@ -178,46 +165,23 @@ main {
   text-transform: uppercase;
   letter-spacing: 0;
 }
-.clients .label { font-family: var(--sans); font-weight: 400; letter-spacing: -0.04em; color: #030712; }
-.clients__row {
-  margin: 60px auto 0; max-width: 1000px; overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
-          mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
-}
-.clients__row .marquee__track { gap: 90px; animation-duration: 30s; align-items: center; }
-.client { font-size: 26px; color: #777; white-space: nowrap; }
-.client:nth-child(3n+1) { font-family: var(--serif); letter-spacing: .25em; text-transform: uppercase; color: #333; }
-.client:nth-child(3n+2) { font-family: var(--sans); font-weight: 700; letter-spacing: 0; text-transform: uppercase; }
-.client:nth-child(3n)   { font-family: var(--serif); font-style: italic; letter-spacing: -0.02em; }
 
 /* ==========================================================================
    Footer (rivelato sotto alla pagina)
    ========================================================================== */
 .footer {
   position: fixed; left: 0; right: 0; bottom: 0;
-  height: 100vh;
   z-index: 0;
   background: var(--black); color: var(--white);
-  padding: calc(var(--header-h) + 66px) var(--pad) 20px;
+  padding: 70px var(--pad) 20px;
   display: flex; flex-direction: column;
 }
 .footer__cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .footer__cols .label { color: #8d8d8d; margin-bottom: 18px; }
 .footer__cols li { list-style: none; font-weight: 600; font-size: 16px; letter-spacing: -0.06em; line-height: 1.6; }
 .footer__cols a:hover { opacity: .55; }
-.footer__word {
-  margin: auto 0;
-  font-family: var(--serif);
-  font-variation-settings: "opsz" 60;
-  font-weight: 300;
-  font-size: clamp(28px, 3.2vw, 48px);
-  letter-spacing: -0.045em;
-  line-height: 1;
-  text-align: center;
-  white-space: nowrap;
-}
 .footer__bar {
-  margin-top: 28px;
+  margin-top: 110px;
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
   font-size: 13px; font-weight: 500; letter-spacing: -0.03em;
 }
@@ -379,6 +343,7 @@ main {
   .nav { font-size: 13px; }
   .hero__foot { grid-template-columns: 1fr 1fr; }
   .hero__foot p { display: none; }
+  .hero { --k: .55; }
   .intro { min-height: 0; }
   .marquee__item { width: 46vw; }
   .marquee--short .marquee__item { width: 30vw; }
