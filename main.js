@@ -1,24 +1,25 @@
 /* ==========================================================================
    Dati
-   Per ora i progetti usano colori piatti al posto delle immagini.
-   Quando arriveranno le foto, "color" diventerà "cover" / "images".
+   I progetti arrivano da projects.js (window.PROJECTS), lo stesso formato del
+   sito attuale: titolo, sottotitolo, dati, testo e media (immagini e video).
    ========================================================================== */
-const PROJECTS = [
-  { id: "01", field: "Retail design",      year: "2026", color: "#c8452f" },
-  { id: "02", field: "Retail design",      year: "2026", color: "#b8a48a" },
-  { id: "03", field: "Installation",       year: "2025", color: "#1450f0" },
-  { id: "04", field: "Interior design",    year: "2025", color: "#d9cbb3" },
-  { id: "05", field: "Retail design",      year: "2025", color: "#6c7a5f" },
-  { id: "06", field: "Office design",      year: "2024", color: "#2f2f33" },
-  { id: "07", field: "Public space",       year: "2023", color: "#d6b25e" },
-  { id: "08", field: "Research",           year: "2023", color: "#8c9aa5" },
-  { id: "09", field: "Stand design",       year: "2022", color: "#4b3a33" },
-  { id: "10", field: "Competition",        year: "2021", color: "#9bb0a0" },
-].map(p => ({ ...p, title: `Project ${p.id}` }));
+const plain = html => html.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+const ratio = m => m.w / m.h;
 
-// Colori extra per le strisce di immagini
-const SWATCHES = ["#e7e1d6", "#a4523a", "#1d1d1f", "#cfd6d9", "#efe9df", "#7d6b5d"];
-const allColors = [...PROJECTS.map(p => p.color), ...SWATCHES];
+const PROJECTS = (window.PROJECTS || []).map((p, i) => {
+  const images = p.media.filter(m => m.type === "image");
+  return {
+    ...p,
+    id: p.media[0].src.split("/")[1],                     // es. "waso", dalla cartella in img/
+    num: String(i + 1).padStart(2, "0"),
+    name: plain(p.title),                                 // titolo senza <br>
+    field: p.meta.Field || "",
+    year: p.meta.Year || p.meta.Status || "",
+    images,
+    // copertina: la prima immagine con proporzioni "normali" (né striscia né colonna)
+    cover: images.find(m => ratio(m) > 0.6 && ratio(m) < 1.8) || images[0],
+  };
+});
 
 const EMAIL = "alibek.atahanov@gmail.com";
 const INSTAGRAM = "https://www.instagram.com/alibek.atahanov/";
@@ -59,7 +60,8 @@ function footer() {
         <li><span data-clock></span></li></ul></div>
       <div><p class="label">(Connect)</p><ul>
         <li><a href="${INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="mailto:${EMAIL}">Email</a></li></ul></div>
+        <li><a href="mailto:${EMAIL}">Email</a></li>
+        <li><a href="docs/Alibek-Atahanov-CV.pdf" target="_blank" rel="noopener">CV</a></li></ul></div>
       <div><p class="label">(Availability)</p><ul>
         <li>Open to commissions</li>
         <li>and collaborations</li></ul></div>
@@ -99,18 +101,28 @@ tick();
 setInterval(tick, 1000);
 
 /* ==========================================================================
-   Riga di immagini che scorre lentamente: <div class="row" data-row></div>
-   Usata in home e in About.
-   h = altezza in vh, r = larghezza/altezza: misure diverse ma bilanciate.
+   Riga di immagini che scorre lentamente: <div class="row" data-row="home|about"></div>
+   Ogni riquadro porta al suo progetto. Le altezze (in vh) variano poco,
+   la larghezza segue la foto ma senza estremi, così la riga resta bilanciata.
    ========================================================================== */
-const ROW_SIZES = [
-  { h: 44, r: 0.8 }, { h: 34, r: 1.3 }, { h: 50, r: 0.75 }, { h: 38, r: 0.8 },
-  { h: 32, r: 1.4 }, { h: 46, r: 0.8 }, { h: 36, r: 1 },    { h: 48, r: 0.75 },
-  { h: 34, r: 1.25 }, { h: 42, r: 0.8 }, { h: 38, r: 1.1 }, { h: 46, r: 0.78 },
-];
+const ROW_HEIGHTS = [44, 36, 50, 38, 46, 34, 48, 40, 44, 36, 50, 42];
+const clampRatio = r => Math.min(1.55, Math.max(0.72, r));
+
+function rowImages(kind) {
+  // home: le copertine; about: un'altra foto di ciascun progetto
+  return PROJECTS.map(p => {
+    const img = kind === "about" ? (p.images.find(m => m !== p.cover && ratio(m) > 0.6 && ratio(m) < 1.8) || p.cover) : p.cover;
+    return { p, img };
+  });
+}
+
 document.querySelectorAll("[data-row]").forEach(el => {
-  const items = ROW_SIZES.map((s, i) =>
-    `<div class="row__item" style="height:calc(${s.h}vh * var(--k));width:calc(${s.h * s.r}vh * var(--k));background:${allColors[i % allColors.length]}"></div>`).join("");
+  const items = rowImages(el.dataset.row).map(({ p, img }, i) => {
+    const h = ROW_HEIGHTS[i % ROW_HEIGHTS.length];
+    return `<a class="row__item" href="project.html?p=${p.id}" title="${p.name}"
+      style="height:calc(${h}vh * var(--k));width:calc(${(h * clampRatio(ratio(img))).toFixed(1)}vh * var(--k))">
+      <img src="${img.src}" alt="${p.name}" loading="lazy" decoding="async"></a>`;
+  }).join("");
   // contenuto duplicato per un loop senza salti
   el.innerHTML = `<div class="row__track">${items}${items}</div>`;
 });
@@ -184,39 +196,51 @@ function initProjects() {
   document.querySelector("[data-count]").textContent = `(${PROJECTS.length})`;
   document.querySelector(".grid").innerHTML = PROJECTS.map(p => `
     <a class="card fade" href="project.html?p=${p.id}">
-      <div class="card__img"><div style="background:${p.color}"></div></div>
-      <p class="card__cap"><span>${p.title}</span><span>${p.field}, ${p.year}</span></p>
+      <div class="card__img"><img src="${p.cover.src}" alt="${p.name}" loading="lazy" decoding="async"></div>
+      <p class="card__cap"><span>${p.name}</span><span>${[p.field, p.year].filter(Boolean).join(", ")}</span></p>
     </a>`).join("");
   document.querySelectorAll(".card").forEach(el => io.observe(el));
 }
 
 /* ==========================================================================
-   PROGETTO singolo: project.html?p=03
+   PROGETTO singolo: project.html?p=waso
    ========================================================================== */
+function media(m, alt) {
+  const style = `aspect-ratio:${m.w} / ${m.h}`;
+  return m.type === "video"
+    ? `<video src="${m.src}" style="${style}" autoplay muted loop playsinline preload="metadata"></video>`
+    : `<img src="${m.src}" alt="${alt}" style="${style}" loading="lazy" decoding="async">`;
+}
+
 function initProject() {
-  const id = new URLSearchParams(location.search).get("p") || "01";
+  const id = new URLSearchParams(location.search).get("p");
   const i = Math.max(0, PROJECTS.findIndex(p => p.id === id));
   const p = PROJECTS[i];
-  document.title = `${p.title} — Alibek Atahanov`;
-  const set = (sel, v) => document.querySelectorAll(sel).forEach(el => (el.textContent = v));
-  set("[data-title]", p.title);
-  set("[data-field]", p.field);
-  set("[data-year]", p.year);
+  document.title = `${p.name} — Alibek Atahanov`;
 
-  const shade = (c, pct) => `color-mix(in oklab, ${c}, ${pct > 0 ? "#fff" : "#000"} ${Math.abs(pct)}%)`;
-  document.querySelector(".gallery").innerHTML = [
-    `<div class="wide" style="background:${p.color}"></div>`,
-    `<div style="background:${shade(p.color, 20)}"></div>`,
-    `<div style="background:${shade(p.color, -15)}"></div>`,
-    `<div class="wide" style="background:${shade(p.color, 35)}"></div>`,
-  ].join("");
+  document.querySelector("[data-title]").innerHTML = p.title;   // il titolo può contenere <br>
+  document.querySelector("[data-sub]").textContent = p.sub;
+  // i dati possono contenere link e a capo (es. "2nd Prize", collaboratori)
+  document.querySelector(".facts").innerHTML = Object.entries(p.meta)
+    .map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join("");
+  document.querySelector("[data-text]").innerHTML = p.text.map(t => `<p>${t}</p>`).join("");
+
+  // Galleria: due foto verticali o quadrate di fila vanno affiancate, il resto a tutta larghezza
+  const tall = m => ratio(m) <= 1.15;
+  const out = [];
+  for (let k = 0; k < p.media.length; k++) {
+    const a = p.media[k], b = p.media[k + 1];
+    if (b && tall(a) && tall(b)) { out.push(`<div class="pair">${media(a, p.name)}${media(b, p.name)}</div>`); k++; }
+    else out.push(`<div class="one${tall(a) ? " one--tall" : ""}">${media(a, p.name)}</div>`);
+  }
+  document.querySelector(".gallery").innerHTML = out.join("");
 
   const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length];
   const next = PROJECTS[(i + 1) % PROJECTS.length];
   const pv = document.querySelector("[data-prev]");
   const nx = document.querySelector("[data-next]");
-  pv.href = `project.html?p=${prev.id}`; pv.textContent = `← ${prev.title}`;
-  nx.href = `project.html?p=${next.id}`; nx.textContent = `${next.title} →`;
+  pv.href = `project.html?p=${prev.id}`; pv.textContent = `← ${prev.name}`;
+  nx.href = `project.html?p=${next.id}`; nx.textContent = `${next.name} →`;
 }
 
 /* ==========================================================================
