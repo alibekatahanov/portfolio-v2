@@ -64,7 +64,7 @@ function footer() {
         <li>Open to commissions</li>
         <li>and collaborations</li></ul></div>
     </div>
-    <div class="footer__word">ALIBEK</div>
+    <div class="footer__word">Alibek Atahanov</div>
     <div class="footer__bar">
       <a class="logo" href="index.html">
         <span class="logo__name">Alibek Atahanov</span>

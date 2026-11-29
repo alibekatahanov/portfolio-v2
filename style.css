@@ -94,11 +94,11 @@ main {
   transform: translate(-50%, -50%);
   z-index: 2;
   font-family: var(--serif);
-  font-variation-settings: "opsz" 36;
-  font-weight: 500;
-  font-size: 22vw;
-  letter-spacing: -0.04em;
-  line-height: .8;
+  font-variation-settings: "opsz" 60;
+  font-weight: 300;
+  font-size: clamp(28px, 3.2vw, 48px); /* stessa misura del testo "is a spatial designer..." */
+  letter-spacing: -0.045em;
+  line-height: 1;
   white-space: nowrap;
   pointer-events: none;
 }
@@ -108,7 +108,7 @@ main {
   will-change: transform;
   transition: transform 1.2s var(--ease);
 }
-.tile--front { z-index: 3; }
+.tile--front { z-index: 1; } /* con il nome piccolo, nessun tassello ci passa sopra */
 .hero__foot {
   position: absolute; left: var(--pad); right: var(--pad); bottom: 18px;
   z-index: 4;
@@ -206,13 +206,13 @@ main {
 .footer__cols li { list-style: none; font-weight: 600; font-size: 16px; letter-spacing: -0.06em; line-height: 1.6; }
 .footer__cols a:hover { opacity: .55; }
 .footer__word {
-  margin-top: auto;
+  margin: auto 0;
   font-family: var(--serif);
-  font-variation-settings: "opsz" 36;
-  font-weight: 500;
-  font-size: 24vw;
-  letter-spacing: -0.04em;
-  line-height: .74;
+  font-variation-settings: "opsz" 60;
+  font-weight: 300;
+  font-size: clamp(28px, 3.2vw, 48px);
+  letter-spacing: -0.045em;
+  line-height: 1;
   text-align: center;
   white-space: nowrap;
 }
@@ -380,7 +380,6 @@ main {
   .hero__foot { grid-template-columns: 1fr 1fr; }
   .hero__foot p { display: none; }
   .intro { min-height: 0; }
-  .tile--front { z-index: 1; } /* sul telefono il nome resta sempre leggibile */
   .marquee__item { width: 46vw; }
   .marquee--short .marquee__item { width: 30vw; }
   .footer__cols { grid-template-columns: 1fr 1fr; row-gap: 36px; }
