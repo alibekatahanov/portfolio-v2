@@ -2,9 +2,11 @@
 
 Bozza del nuovo portfolio di Alibek Atahanov. HTML, CSS e JavaScript semplici, senza build.
 
-- `index.html`: landing e lista Works
-- `progetto.html`: pagina progetto (`progetto.html?p=01`)
-- `contatti.html`: pagina Contact
+- `index.html`: home
+- `projects.html`: griglia dei progetti
+- `project.html`: pagina progetto (`project.html?p=01`)
+- `studio.html`: chi sono e servizi
+- `contact.html`: contatti (Work with me)
 - `main.js`: elenco progetti e interazioni
 - `style.css`: stile
 

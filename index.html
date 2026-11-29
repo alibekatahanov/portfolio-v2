@@ -1,40 +1,41 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <title>Alibek Atahanov — Spatial Designer</title>
+  <meta name="description" content="Alibek Atahanov is a spatial designer working across retail, interiors and installations.">
 </head>
-<body class="home" data-page="home">
-  <a class="corner corner--tl" id="works-link" href="#works">Works</a>
-  <span class="corner corner--tr">Spatial Designer</span>
-  <span class="corner corner--bl">2027©</span>
-  <a class="corner corner--br" href="contatti.html" data-go>Contact</a>
+<body data-page="home">
+  <main>
+    <section class="hero">
+      <div class="hero__word">ALIBEK</div>
+      <div class="hero__foot">
+        <span class="clock" data-clock></span>
+        <p>A spatial design practice by Alibek Atahanov, shaping places through context, material and culture.</p>
+        <span class="right">© 2026</span>
+      </div>
+    </section>
 
-  <h1 class="name">Alibek Atahanov</h1>
+    <section class="intro">
+      <p class="statement reveal"><strong>Alibek Atahanov</strong> is a spatial designer working across retail, interiors and installations. Building spaces through context, material and culture. Not driven by trends or confined by a house style. Every space is shaped on its own terms, led by people, place, and a refusal to design rooms that fade into the background.</p>
+      <a class="btn" href="studio.html">Read more</a>
+    </section>
 
-  <div class="half half--left">
-    <nav class="works" aria-label="Progetti">
-      <ul class="list list--head">
-        <li><div class="row"><span class="row__num">01</span><span>Works</span><span></span></div></li>
-      </ul>
-      <ul class="list" id="list"></ul>
-    </nav>
-  </div>
+    <div class="marquee" data-marquee="12"></div>
+    <div class="marquee marquee--rev" data-marquee="12" data-offset="5"></div>
 
-  <div class="half half--right">
-    <div class="panel" id="panel">
-      <span class="panel__label" id="panel-label"></span>
-    </div>
-  </div>
-
-  <span class="scroll-hint">Scroll</span>
-  <div class="veil"></div>
+    <section class="clients">
+      <p class="label">Selected clients &amp; collaborators</p>
+      <div class="clients__row" data-clients></div>
+    </section>
+  </main>
   <script src="main.js"></script>
 </body>
 </html>
