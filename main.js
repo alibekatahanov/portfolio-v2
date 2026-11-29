@@ -40,8 +40,8 @@ function header() {
     </a>
     <nav class="nav">
       ${link("projects.html", "Projects", "projects", true)}
-      ${link("studio.html", "Studio", "studio", true)}
-      ${link("contact.html", "Work with me", "contact", false)}
+      ${link("about.html", "About", "about", true)}
+      ${link("contact.html", "Contact", "contact", false)}
     </nav>
   </header>`;
 }
@@ -52,7 +52,7 @@ function footer() {
     <div class="footer__cols">
       <div><p class="label">(Sitemap)</p><ul>
         <li><a href="projects.html">Projects</a></li>
-        <li><a href="studio.html">Studio</a></li>
+        <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li></ul></div>
       <div><p class="label">(Location)</p><ul>
         <li>Based in Italy</li>
@@ -99,15 +99,20 @@ tick();
 setInterval(tick, 1000);
 
 /* ==========================================================================
-   Strisce che scorrono: <div class="marquee" data-marquee="12" data-offset="3">
+   Riga di immagini che scorre lentamente: <div class="row" data-row></div>
+   Usata in home e in About.
+   h = altezza in vh, r = larghezza/altezza: misure diverse ma bilanciate.
    ========================================================================== */
-document.querySelectorAll("[data-marquee]").forEach(el => {
-  const n = +el.dataset.marquee;
-  const offset = +(el.dataset.offset || 0);
-  const items = Array.from({ length: n }, (_, i) =>
-    `<div class="marquee__item" style="background:${allColors[(i + offset) % allColors.length]}"></div>`).join("");
+const ROW_SIZES = [
+  { h: 44, r: 0.8 }, { h: 34, r: 1.3 }, { h: 50, r: 0.75 }, { h: 38, r: 0.8 },
+  { h: 32, r: 1.4 }, { h: 46, r: 0.8 }, { h: 36, r: 1 },    { h: 48, r: 0.75 },
+  { h: 34, r: 1.25 }, { h: 42, r: 0.8 }, { h: 38, r: 1.1 }, { h: 46, r: 0.78 },
+];
+document.querySelectorAll("[data-row]").forEach(el => {
+  const items = ROW_SIZES.map((s, i) =>
+    `<div class="row__item" style="height:calc(${s.h}vh * var(--k));width:calc(${s.h * s.r}vh * var(--k));background:${allColors[i % allColors.length]}"></div>`).join("");
   // contenuto duplicato per un loop senza salti
-  el.innerHTML = `<div class="marquee__track">${items}${items}</div>`;
+  el.innerHTML = `<div class="row__track">${items}${items}</div>`;
 });
 
 /* ==========================================================================
@@ -155,20 +160,21 @@ const io = new IntersectionObserver(entries => entries.forEach(e => {
 document.querySelectorAll(".fade").forEach(el => io.observe(el));
 
 /* ==========================================================================
-   HOME: immagini sparse che seguono leggermente il mouse
+   ABOUT: servizi apribili, uno alla volta
    ========================================================================== */
-function initHome() {
-  // Una sola riga di immagini che scorre lentamente.
-  // h = altezza in vh, r = larghezza/altezza: misure diverse ma bilanciate.
-  const SIZES = [
-    { h: 44, r: 0.8 }, { h: 34, r: 1.3 }, { h: 50, r: 0.75 }, { h: 38, r: 0.8 },
-    { h: 32, r: 1.4 }, { h: 46, r: 0.8 }, { h: 36, r: 1 },    { h: 48, r: 0.75 },
-    { h: 34, r: 1.25 }, { h: 42, r: 0.8 }, { h: 38, r: 1.1 }, { h: 46, r: 0.78 },
-  ];
-  const items = SIZES.map((s, i) =>
-    `<div class="hero__item" style="height:calc(${s.h}vh * var(--k));width:calc(${s.h * s.r}vh * var(--k));background:${allColors[i % allColors.length]}"></div>`).join("");
-  // contenuto duplicato per un loop senza salti
-  document.querySelector("[data-hero-row]").innerHTML = `<div class="marquee__track">${items}${items}</div>`;
+function initAbout() {
+  const items = document.querySelectorAll(".service");
+  items.forEach(item => {
+    item.querySelector("button").addEventListener("click", () => {
+      const open = !item.classList.contains("is-open");
+      items.forEach(other => {
+        other.classList.remove("is-open");
+        other.querySelector("button").setAttribute("aria-expanded", "false");
+      });
+      item.classList.toggle("is-open", open);
+      item.querySelector("button").setAttribute("aria-expanded", String(open));
+    });
+  });
 }
 
 /* ==========================================================================
@@ -214,28 +220,13 @@ function initProject() {
 }
 
 /* ==========================================================================
-   CONTACT: il modulo prepara una mail (il sito è statico, niente server)
+   CONTACT
    ========================================================================== */
 function initContact() {
   document.querySelectorAll("[data-email]").forEach(a => { a.href = `mailto:${EMAIL}`; a.textContent = EMAIL; });
-  document.querySelector(".form").addEventListener("submit", e => {
-    e.preventDefault();
-    const f = new FormData(e.target);
-    const subject = `Project enquiry — ${f.get("name")}`;
-    const body = [
-      `Name: ${f.get("name")}`,
-      `Email: ${f.get("email")}`,
-      `Company: ${f.get("company") || "-"}`,
-      `Project type: ${f.get("type")}`,
-      `Timeline: ${f.get("timeline") || "-"}`,
-      "",
-      f.get("message"),
-    ].join("\n");
-    location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  });
 }
 
-if (page === "home") initHome();
+if (page === "about") initAbout();
 if (page === "projects") initProjects();
 if (page === "project") initProject();
 if (page === "contact") initContact();
