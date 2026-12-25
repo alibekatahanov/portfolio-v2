@@ -1,256 +1,152 @@
 /* ==========================================================================
    Dati
-   I progetti arrivano da projects.js (window.PROJECTS), lo stesso formato del
-   sito attuale: titolo, sottotitolo, dati, testo e media (immagini e video).
+   Immagini, testi e schede arrivano da projects.js (window.PROJECTS), lo stesso
+   formato del sito attuale. Qui sotto: ordine dei progetti, nomi brevi e
+   didascalie della home. "slug" è la cartella in img/ (null = ancora senza immagini).
    ========================================================================== */
-const plain = html => html.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-const ratio = m => m.w / m.h;
+const LIST = [
+  { slug: "guido-gobino",       name: "Guido Gobino",      cap: "Retail, 2026" },
+  { slug: "waso",               name: "Waso",              cap: "Retail, 2026", page: true },
+  { slug: null,                 name: "Münger",            cap: "Retail, 2026" },
+  { slug: "fiamma",             name: "Fiamma",            cap: "Retail, 2026" },
+  { slug: "almanshiyah-market", name: "AlManshiyah",       cap: "Retail, 2022" },
+  { slug: "sport-e-salute",     name: "Sport e Salute",    cap: "Interior, 2025" },
+  { slug: null,                 name: "Dr. Max",           cap: "" },
+  { slug: "cba-stand-design",   name: "Exhibition Stands", cap: "Exhibition" },
+  { slug: "encuentro",          name: "Encuentro",         cap: "Urbanism, 2022" },
+  { slug: "symbiotic-stories",  name: "Symbiotic Stories", cap: "Research, 2021" },
+  { slug: "visual-diary",       name: "Visual Diary",      cap: "3D, Ongoing" },
+  { slug: null,                 name: "Inspirations",      cap: "" },
+];
 
-const PROJECTS = (window.PROJECTS || []).map((p, i) => {
-  const images = p.media.filter(m => m.type === "image");
-  return {
-    ...p,
-    id: p.media[0].src.split("/")[1],                     // es. "waso", dalla cartella in img/
-    num: String(i + 1).padStart(2, "0"),
-    name: plain(p.title),                                 // titolo senza <br>
-    field: p.meta.Field || "",
-    year: p.meta.Year || p.meta.Status || "",
-    images,
-    // copertina: la prima immagine con proporzioni "normali" (né striscia né colonna)
-    cover: images.find(m => ratio(m) > 0.6 && ratio(m) < 1.8) || images[0],
-  };
-});
+// Pagina di Waso: impaginazione della galleria (file in img/waso/).
+// wide = a tutta larghezza, pair = due affiancate, text = secondo paragrafo
+const WASO_LAYOUT = [
+  ["wide", "01.jpg"],
+  ["pair", "07.jpg", "08.jpg"],
+  ["text"],
+  ["wide", "04.jpg"],
+  ["pair", "02.jpg", "10.jpg"],
+  ["wide", "05.mp4"],
+  ["pair", "11.jpg", "09.mp4"],
+];
 
 const EMAIL = "alibek.atahanov@gmail.com";
 const INSTAGRAM = "https://www.instagram.com/alibek.atahanov/";
-const TIMEZONE = "Europe/Rome";
+const PHONE = "+39 3289475567";
+const CV = "docs/Alibek-Atahanov-CV.pdf";
+
+const ratio = m => m.w / m.h;
+const DATA = Object.fromEntries((window.PROJECTS || []).map(p => [p.media[0].src.split("/")[1], p]));
+const projects = LIST.map(item => {
+  const p = item.slug && DATA[item.slug];
+  const images = p ? p.media.filter(m => m.type === "image" && ratio(m) > 0.6 && ratio(m) < 1.9) : [];
+  return { ...item, data: p, cover: images[0], second: images[1] || images[0], href: item.page ? `project.html?p=${item.slug}` : null };
+});
 
 /* ==========================================================================
    Header e footer (uguali su tutte le pagine)
    ========================================================================== */
 const page = document.body.dataset.page;
+const right = document.body.dataset.title || "Spatial Designer";
 
-function header() {
-  const link = (href, text, key, comma) =>
-    `<a href="${href}"${page === key ? ' aria-current="page"' : ""}><span>${text}</span>${comma ? "," : ""}</a>`;
-  return `
-  <header class="header">
-    <a class="logo" href="index.html">
-      <span class="logo__name">Alibek Atahanov</span>
-      <span class="logo__tag">Spatial designer.<br>Retail, interior, installations.</span>
-    </a>
-    <nav class="nav">
-      ${link("projects.html", "Projects", "projects", true)}
-      ${link("about.html", "About", "about", true)}
-      ${link("contact.html", "Contact", "contact", false)}
-    </nav>
-  </header>`;
+document.body.insertAdjacentHTML("afterbegin", `
+  <header class="header"><div class="header__in">
+    <a href="index.html">Alibek Atahanov</a><span data-right>${right}</span>
+  </div></header>`);
+document.body.insertAdjacentHTML("beforeend", `
+  <footer class="footer"><div class="footer__in">
+    <span>©2027</span>
+    ${page === "about" ? "<span></span>" : '<a href="about.html">About</a>'}
+    <a href="contact.html">Say Hi</a>
+  </div></footer>`);
+
+// spazio per header e footer fissi
+function fit() {
+  const s = document.documentElement.style;
+  s.setProperty("--header-h", document.querySelector(".header").offsetHeight + "px");
+  s.setProperty("--footer-h", document.querySelector(".footer").offsetHeight + "px");
 }
-
-function footer() {
-  return `
-  <footer class="footer">
-    <div class="footer__cols">
-      <div><p class="label">(Sitemap)</p><ul>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li></ul></div>
-      <div><p class="label">(Location)</p><ul>
-        <li>Based in Italy</li>
-        <li><span data-clock></span></li></ul></div>
-      <div><p class="label">(Connect)</p><ul>
-        <li><a href="${INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="mailto:${EMAIL}">Email</a></li>
-        <li><a href="docs/Alibek-Atahanov-CV.pdf" target="_blank" rel="noopener">CV</a></li></ul></div>
-      <div><p class="label">(Availability)</p><ul>
-        <li>Open to commissions</li>
-        <li>and collaborations</li></ul></div>
-    </div>
-    <div class="footer__bar">
-      <a class="logo" href="index.html">
-        <span class="logo__name">Alibek Atahanov</span>
-        <span class="logo__tag">Designing spaces through<br>context, material and culture.</span>
-      </a>
-      <div class="links"><a href="${INSTAGRAM}" target="_blank" rel="noopener">Instagram,</a><a href="mailto:${EMAIL}">Email</a></div>
-      <span class="copy">© 2026, Alibek Atahanov</span>
-    </div>
-  </footer>`;
-}
-
-document.body.insertAdjacentHTML("afterbegin", header());
-document.body.insertAdjacentHTML("beforeend", footer());
-
-// Il footer è fisso sotto alla pagina: lascio in fondo lo spazio esatto per scoprirlo
-const footerEl = document.querySelector(".footer");
-const fitFooter = () => document.documentElement.style.setProperty("--footer-h", footerEl.offsetHeight + "px");
-fitFooter();
-addEventListener("resize", fitFooter);
-document.fonts && document.fonts.ready.then(fitFooter);
+fit();
+addEventListener("resize", fit);
+document.fonts && document.fonts.ready.then(fit);
 
 /* ==========================================================================
-   Orologio (ora italiana)
+   Riga di anteprime che scorre: <div class="row" data-row="home|about"></div>
+   Una anteprima per progetto, tutte della stessa misura.
    ========================================================================== */
-const clockFmt = new Intl.DateTimeFormat("en-US", {
-  timeZone: TIMEZONE, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true,
-});
-function tick() {
-  const t = clockFmt.format(new Date());
-  document.querySelectorAll("[data-clock]").forEach(el => (el.textContent = t));
+function thumb(p, img) {
+  const inner = img ? `<img src="${img.src}" alt="${p.name}" loading="lazy" decoding="async">` : "";
+  return p.href
+    ? `<a class="thumb" href="${p.href}" title="${p.name}">${inner}</a>`
+    : `<div class="thumb" title="${p.name}">${inner}</div>`;
 }
-tick();
-setInterval(tick, 1000);
-
-/* ==========================================================================
-   Riga di immagini che scorre lentamente: <div class="row" data-row="home|about"></div>
-   Ogni riquadro porta al suo progetto. Le altezze (in vh) variano poco,
-   la larghezza segue la foto ma senza estremi, così la riga resta bilanciata.
-   ========================================================================== */
-const ROW_HEIGHTS = [44, 36, 50, 38, 46, 34, 48, 40, 44, 36, 50, 42];
-const clampRatio = r => Math.min(1.55, Math.max(0.72, r));
-
-function rowImages(kind) {
-  // home: le copertine; about: un'altra foto di ciascun progetto
-  return PROJECTS.map(p => {
-    const img = kind === "about" ? (p.images.find(m => m !== p.cover && ratio(m) > 0.6 && ratio(m) < 1.8) || p.cover) : p.cover;
-    return { p, img };
-  });
-}
-
 document.querySelectorAll("[data-row]").forEach(el => {
-  const items = rowImages(el.dataset.row).map(({ p, img }, i) => {
-    const h = ROW_HEIGHTS[i % ROW_HEIGHTS.length];
-    return `<a class="row__item" href="project.html?p=${p.id}" title="${p.name}"
-      style="height:calc(${h}vh * var(--k));width:calc(${(h * clampRatio(ratio(img))).toFixed(1)}vh * var(--k))">
-      <img src="${img.src}" alt="${p.name}" loading="lazy" decoding="async"></a>`;
-  }).join("");
-  // contenuto duplicato per un loop senza salti
-  el.innerHTML = `<div class="row__track">${items}${items}</div>`;
+  const items = projects.map(p => thumb(p, el.dataset.row === "about" ? p.second : p.cover)).join("");
+  el.innerHTML = `<div class="row__track">${items}${items}</div>`;   // doppio, per un giro senza salti
 });
 
 /* ==========================================================================
-   Testo che si "accende" parola per parola con lo scroll
+   HOME: griglia delle copertine
    ========================================================================== */
-function splitWords(el) {
-  const walk = node => {
-    [...node.childNodes].forEach(child => {
-      if (child.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        child.textContent.split(/(\s+)/).forEach(part => {
-          if (!part) return;
-          if (/^\s+$/.test(part)) frag.append(part);
-          else { const s = document.createElement("span"); s.className = "w"; s.textContent = part; frag.append(s); }
-        });
-        child.replaceWith(frag);
-      } else walk(child);
-    });
-  };
-  walk(el);
-  return el.querySelectorAll(".w");
+function initHome() {
+  document.querySelector(".grid").innerHTML = projects.map(p => {
+    const img = p.cover ? `<img src="${p.cover.src}" alt="${p.name}" loading="lazy" decoding="async">` : "";
+    const body = `<div class="card__img">${img}</div><p class="card__cap">${p.name}${p.cap ? `<span>${p.cap}</span>` : ""}</p>`;
+    return p.href ? `<a class="card" href="${p.href}">${body}</a>` : `<div class="card">${body}</div>`;
+  }).join("");
 }
-const reveals = [...document.querySelectorAll(".reveal")].map(el => ({ el, words: splitWords(el) }));
-function updateReveal() {
-  const vh = innerHeight;
-  reveals.forEach(({ el, words }) => {
-    const r = el.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.25)));
-    const lit = Math.round(p * words.length);
-    words.forEach((w, i) => w.classList.toggle("on", i < lit));
-  });
-}
-if (reveals.length) {
-  addEventListener("scroll", updateReveal, { passive: true });
-  addEventListener("resize", updateReveal);
-  updateReveal();
-}
-
-/* ==========================================================================
-   Elementi che entrano in dissolvenza
-   ========================================================================== */
-const io = new IntersectionObserver(entries => entries.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-}), { threshold: 0.12 });
-document.querySelectorAll(".fade").forEach(el => io.observe(el));
 
 /* ==========================================================================
    ABOUT: servizi apribili, uno alla volta
    ========================================================================== */
 function initAbout() {
   const items = document.querySelectorAll(".service");
-  items.forEach(item => {
-    item.querySelector("button").addEventListener("click", () => {
-      const open = !item.classList.contains("is-open");
-      items.forEach(other => {
-        other.classList.remove("is-open");
-        other.querySelector("button").setAttribute("aria-expanded", "false");
-      });
-      item.classList.toggle("is-open", open);
-      item.querySelector("button").setAttribute("aria-expanded", String(open));
-    });
-  });
+  items.forEach(item => item.querySelector("button").addEventListener("click", () => {
+    const open = !item.classList.contains("is-open");
+    items.forEach(o => { o.classList.remove("is-open"); o.querySelector("button").setAttribute("aria-expanded", "false"); });
+    item.classList.toggle("is-open", open);
+    item.querySelector("button").setAttribute("aria-expanded", String(open));
+  }));
 }
 
 /* ==========================================================================
-   PROJECTS: griglia
+   PROGETTO (per ora solo Waso)
    ========================================================================== */
-function initProjects() {
-  document.querySelector("[data-count]").textContent = `(${PROJECTS.length})`;
-  document.querySelector(".grid").innerHTML = PROJECTS.map(p => `
-    <a class="card fade" href="project.html?p=${p.id}">
-      <div class="card__img"><img src="${p.cover.src}" alt="${p.name}" loading="lazy" decoding="async"></div>
-      <p class="card__cap"><span>${p.name}</span><span>${[p.field, p.year].filter(Boolean).join(", ")}</span></p>
-    </a>`).join("");
-  document.querySelectorAll(".card").forEach(el => io.observe(el));
-}
-
-/* ==========================================================================
-   PROGETTO singolo: project.html?p=waso
-   ========================================================================== */
-function media(m, alt) {
-  const style = `aspect-ratio:${m.w} / ${m.h}`;
-  return m.type === "video"
-    ? `<video src="${m.src}" style="${style}" autoplay muted loop playsinline preload="metadata"></video>`
-    : `<img src="${m.src}" alt="${alt}" style="${style}" loading="lazy" decoding="async">`;
-}
-
 function initProject() {
-  const id = new URLSearchParams(location.search).get("p");
-  const i = Math.max(0, PROJECTS.findIndex(p => p.id === id));
-  const p = PROJECTS[i];
+  const p = projects.find(x => x.page && x.slug === new URLSearchParams(location.search).get("p")) || projects.find(x => x.page);
   document.title = `${p.name} — Alibek Atahanov`;
+  document.querySelector("[data-right]").textContent = p.name;
 
-  document.querySelector("[data-title]").innerHTML = p.title;   // il titolo può contenere <br>
-  document.querySelector("[data-sub]").textContent = p.sub;
-  // i dati possono contenere link e a capo (es. "2nd Prize", collaboratori)
-  document.querySelector(".facts").innerHTML = Object.entries(p.meta)
-    .map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join("");
-  document.querySelector("[data-text]").innerHTML = p.text.map(t => `<p>${t}</p>`).join("");
+  const dir = `img/${p.slug}/`;
+  const media = file => file.endsWith(".mp4")
+    ? `<video src="${dir}${file}" autoplay muted loop playsinline preload="metadata"></video>`
+    : `<img src="${dir}${file}" alt="${p.name}" loading="lazy" decoding="async">`;
+  document.querySelector(".gallery").innerHTML = WASO_LAYOUT.map(([kind, ...files]) => {
+    if (kind === "text") return `<p class="p-text" data-text2></p>`;
+    return `<div class="${kind}">${files.map(media).join("")}</div>`;
+  }).join("");
 
-  // Galleria: due foto verticali o quadrate di fila vanno affiancate, il resto a tutta larghezza
-  const tall = m => ratio(m) <= 1.15;
-  const out = [];
-  for (let k = 0; k < p.media.length; k++) {
-    const a = p.media[k], b = p.media[k + 1];
-    if (b && tall(a) && tall(b)) { out.push(`<div class="pair">${media(a, p.name)}${media(b, p.name)}</div>`); k++; }
-    else out.push(`<div class="one${tall(a) ? " one--tall" : ""}">${media(a, p.name)}</div>`);
-  }
-  document.querySelector(".gallery").innerHTML = out.join("");
-
-  const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length];
-  const next = PROJECTS[(i + 1) % PROJECTS.length];
-  const pv = document.querySelector("[data-prev]");
-  const nx = document.querySelector("[data-next]");
-  pv.href = `project.html?p=${prev.id}`; pv.textContent = `← ${prev.name}`;
-  nx.href = `project.html?p=${next.id}`; nx.textContent = `${next.name} →`;
+  // il testo del progetto viene diviso in due: metà sopra la galleria, metà dopo le prime immagini
+  const sentences = p.data.text.join(" ").match(/[^.!?]+[.!?]+/g) || [];
+  const half = Math.ceil(sentences.length / 2);
+  document.querySelector("[data-text1]").textContent = sentences.slice(0, half).join(" ").trim();
+  const t2 = document.querySelector("[data-text2]");
+  if (t2) t2.textContent = sentences.slice(half).join(" ").trim();
 }
 
 /* ==========================================================================
    CONTACT
    ========================================================================== */
 function initContact() {
-  document.querySelectorAll("[data-email]").forEach(a => { a.href = `mailto:${EMAIL}`; a.textContent = EMAIL; });
+  document.querySelector("[data-contacts]").innerHTML = `
+    <li><a href="${INSTAGRAM}" target="_blank" rel="noopener">@alibek.atahanov</a></li>
+    <li><a href="mailto:${EMAIL}">${EMAIL}</a></li>
+    <li><a href="tel:${PHONE.replace(/\s/g, "")}">${PHONE}</a></li>
+    <li><a href="${CV}" target="_blank" rel="noopener">Download CV</a></li>`;
 }
 
+if (page === "home") initHome();
 if (page === "about") initAbout();
-if (page === "projects") initProjects();
 if (page === "project") initProject();
 if (page === "contact") initContact();
