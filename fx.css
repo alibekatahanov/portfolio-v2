@@ -34,18 +34,18 @@ html.fx-cursor, html.fx-cursor * { cursor: none !important; }
 .cursor {
   position: fixed; left: 0; top: 0; z-index: 100;
   width: 0; height: 0; pointer-events: none;
-  mix-blend-mode: difference;                      /* nero sul bianco, bianco sul nero */
 }
 .cursor__dot {
   position: absolute; left: 0; top: 0;
   width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
-  background: #fff;
+  background: #000;
   transition: width .45s var(--ease), height .45s var(--ease), margin .45s var(--ease),
               opacity .3s;
 }
 .cursor.is-hidden .cursor__dot { opacity: 0; }
+html.dark .cursor__dot { background: #fff; }   /* in dark mode bianco, altrimenti non si vedrebbe */
 
-/* sopra testi, link e immagini: il cerchio cresce e inverte i colori di quello che copre (negativo) */
+/* sopra testi, link e immagini il cerchio cresce un poco */
 .cursor.on-text .cursor__dot, .cursor.on-media .cursor__dot { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
 .cursor.on-link .cursor__dot { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
 .cursor.on-down .cursor__dot { transform: scale(.85); }

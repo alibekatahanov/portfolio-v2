@@ -48,7 +48,7 @@
 
   /* ------------------------------------------------------------------------
      Cursore: cerchio pieno che segue il mouse con un minimo di ritardo.
-     Sopra testi, link e immagini cresce un poco e inverte i colori (negativo).
+     Sopra testi, link e immagini cresce un poco.
      ------------------------------------------------------------------------ */
   function cursor() {
     root.classList.add("fx-cursor");
