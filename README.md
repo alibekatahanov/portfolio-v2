@@ -56,7 +56,7 @@ I browser tengono in memoria `style.css`, `main.js` e `projects.js` per circa 10
 ### Prove in corso (dicembre 2026): dark mode, cursore, parallasse
 - Tutto in `fx.css` e `fx.js`, caricati nelle tre pagine HTML. Le prove non toccano `style.css` e `main.js`.
 - Dark mode: bottone al centro dell'header (cerchio diviso a metà); la scelta resta ricordata dal browser.
-- Cursore (solo con il mouse): cerchio pieno che inverte i colori sopra testi e link, "View" sopra le copertine cliccabili della griglia; sopra la riga di anteprime resta un cerchio pieno nero (bianco in dark mode), grande come sui testi. La variante con lente sfumata è stata provata e tolta.
+- Cursore (solo con il mouse): cerchio pieno che si ingrandisce un poco e inverte i colori (negativo) sopra testi, link e immagini, comprese la riga di anteprime e le copertine cliccabili. Niente scritte nel cerchio. La variante con lente sfumata è stata provata e tolta.
 - I testi dell'header restano sempre neri al passaggio del mouse (in `style.css`).
 - Scorrimento: testi e blocchi entrano salendo piano; le immagini scorrono un poco dentro la loro cornice; i titoli grandi vanno un filo più lenti.
 - `?fx=off` all'indirizzo mostra il sito senza le prove (`?fx=on` le rimette).

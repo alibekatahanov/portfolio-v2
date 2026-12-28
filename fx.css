@@ -40,30 +40,16 @@ html.fx-cursor, html.fx-cursor * { cursor: none !important; }
   position: absolute; left: 0; top: 0;
   width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
   background: #fff;
-  display: grid; place-items: center;
   transition: width .45s var(--ease), height .45s var(--ease), margin .45s var(--ease),
-              opacity .3s, background-color .3s, backdrop-filter .3s;
-}
-.cursor__label {
-  font-size: 13px; font-weight: 600; letter-spacing: -0.01em; color: #000;
-  opacity: 0; transition: opacity .25s;
+              opacity .3s;
 }
 .cursor.is-hidden .cursor__dot { opacity: 0; }
 
-/* sopra testi e link: il cerchio cresce e inverte i colori di quello che copre */
-.cursor.on-text .cursor__dot { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+/* sopra testi, link e immagini: il cerchio cresce e inverte i colori di quello che copre (negativo) */
+.cursor.on-text .cursor__dot, .cursor.on-media .cursor__dot { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
 .cursor.on-link .cursor__dot { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
 .cursor.on-down .cursor__dot { transform: scale(.85); }
 
-/* sopra le copertine cliccabili: cerchio grande con scritto View */
-.cursor.on-media { mix-blend-mode: normal; }
-.cursor.on-media .cursor__dot { width: 84px; height: 84px; margin: -42px 0 0 -42px; }
-.cursor.on-media .cursor__label { opacity: 1; }
-
-/* sopra la riga di anteprime: cerchio pieno (nero, bianco in dark mode), grande come sui testi */
-.cursor.on-row { mix-blend-mode: normal; }
-.cursor.on-row .cursor__dot { width: 46px; height: 46px; margin: -23px 0 0 -23px; background: #000; }
-html.dark .cursor.on-row .cursor__dot { background: #fff; }
 
 /* --------------------------------------------------------------------------
    Scorrimento: testi e blocchi entrano salendo piano, le immagini si muovono

@@ -48,15 +48,13 @@
 
   /* ------------------------------------------------------------------------
      Cursore: cerchio pieno che segue il mouse con un minimo di ritardo.
-     Sopra testi e link cresce e inverte i colori; sopra le immagini
-     cliccabili dice "View"; sopra la riga di anteprime resta un cerchio pieno.
+     Sopra testi, link e immagini cresce un poco e inverte i colori (negativo).
      ------------------------------------------------------------------------ */
   function cursor() {
     root.classList.add("fx-cursor");
     document.body.insertAdjacentHTML("beforeend",
-      `<div class="cursor is-hidden" aria-hidden="true"><div class="cursor__dot"><span class="cursor__label"></span></div></div>`);
+      `<div class="cursor is-hidden" aria-hidden="true"><div class="cursor__dot"></div></div>`);
     const el = document.querySelector(".cursor");
-    const label = el.querySelector(".cursor__label");
     let mx = -100, my = -100, x = -100, y = -100, first = true;
 
     addEventListener("pointermove", e => {
@@ -75,15 +73,12 @@
       requestAnimationFrame(loop);
     })();
 
-    const STATES = ["on-text", "on-link", "on-media", "on-row"];
-    const set = (state, word = "") => {
-      STATES.forEach(s => el.classList.toggle(s, s === state));
-      if (word) label.textContent = word;
-    };
+    const STATES = ["on-text", "on-link", "on-media"];
+    const set = state => STATES.forEach(s => el.classList.toggle(s, s === state));
     document.addEventListener("mouseover", e => {
       const t = e.target;
-      if (t.closest(".row")) return set("on-row");
-      if (t.closest("a.card")) return set("on-media", "View");
+      // immagini (riga di anteprime, griglia, galleria): stesso cerchio dei testi
+      if (t.closest(".row, .card__img, .gallery img, .gallery video")) return set("on-media");
       if (t.closest("a, button")) return set("on-link");
       if (t.closest("p, h1, h2, li")) return set("on-text");
       set(null);
