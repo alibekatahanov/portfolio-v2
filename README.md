@@ -10,6 +10,7 @@ Bozza del nuovo portfolio di Alibek Atahanov. HTML, CSS e JavaScript semplici, s
 - `docs/`: CV in PDF
 - `main.js`: ordine e didascalie dei progetti (`LIST`), impaginazione di Waso (`WASO_LAYOUT`), testi dei servizi (`SERVICES`), contatti, header, footer, riga trascinabile
 - `style.css`: stile
+- `fx.css` e `fx.js`: PROVE di dark mode, cursore e animazioni allo scorrimento (vedi sotto)
 
 Pubblicato con GitHub Pages. La bozza non viene indicizzata dai motori di ricerca (`robots.txt` e meta `noindex`).
 
@@ -51,3 +52,12 @@ I browser tengono in memoria `style.css`, `main.js` e `projects.js` per circa 10
 - Symbiotic Stories: in `projects.js` il testo è quello di Encuentro, e probabilmente anche Competition, Result e Year.
 - In `projects.js` sono state corrette a mano le dimensioni di 5 immagini `.webp` di Al Manshiyah e di 4 video quadrati di Visual Diary, lette male da `tools/build.ps1`: lo script va corretto.
 - Lavoro in corso, fatto da Alibek: uniformare le immagini dei progetti e preparare le pagine dei singoli progetti.
+
+### Prove in corso (dicembre 2026): dark mode, cursore, parallasse
+- Tutto in `fx.css` e `fx.js`, caricati nelle tre pagine HTML. Le prove non toccano `style.css` e `main.js`.
+- Dark mode: bottone al centro dell'header (cerchio diviso a metà); la scelta resta ricordata dal browser.
+- Cursore (solo con il mouse): cerchio pieno che inverte i colori sopra testi e link, "View" sopra le immagini cliccabili, "Drag" sopra la riga di anteprime. Variante con lente sfumata: aggiungere `?cursor=blur` all'indirizzo (`?cursor=invert` per tornare).
+- Scorrimento: testi e blocchi entrano salendo piano; le immagini scorrono un poco dentro la loro cornice; i titoli grandi vanno un filo più lenti.
+- `?fx=off` all'indirizzo mostra il sito senza le prove (`?fx=on` le rimette).
+- Kerning dell'header: era già -0.045em, cioè -45; non è stato cambiato.
+- Per tornare alla versione di prima: il ramo `versione-prima-delle-prove` contiene il sito com'era. Oppure togliere i due file e le righe che li caricano nelle pagine.
