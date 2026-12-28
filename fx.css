@@ -26,7 +26,6 @@ html.theme-anim .header__in, html.theme-anim .footer__in {
 .theme-btn svg { width: 100%; height: 100%; transition: transform .7s var(--ease); }
 html.dark .theme-btn svg { transform: rotate(180deg); }
 .theme-btn::after { content: ""; position: absolute; inset: -14px; }   /* area cliccabile più grande dell'icona, per il telefono */
-.theme-btn:hover { opacity: .5; }
 
 /* --------------------------------------------------------------------------
    Cursore: un cerchio pieno che segue il mouse (solo con mouse, non su telefono)
@@ -56,24 +55,15 @@ html.fx-cursor, html.fx-cursor * { cursor: none !important; }
 .cursor.on-link .cursor__dot { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
 .cursor.on-down .cursor__dot { transform: scale(.85); }
 
-/* sopra le immagini: cerchio grande con una parola (View / Drag) */
+/* sopra le copertine cliccabili: cerchio grande con scritto View */
 .cursor.on-media { mix-blend-mode: normal; }
 .cursor.on-media .cursor__dot { width: 84px; height: 84px; margin: -42px 0 0 -42px; }
 .cursor.on-media .cursor__label { opacity: 1; }
 
-/* variante "blur" (?cursor=blur): dove passa il cerchio il contenuto si sfuma */
-.cursor--blur { mix-blend-mode: normal; }
-.cursor--blur .cursor__dot { background: #000; }
-html.dark .cursor--blur:not(.on-text):not(.on-link):not(.on-media) .cursor__dot { background: #fff; }
-.cursor--blur.on-text .cursor__dot, .cursor--blur.on-link .cursor__dot,
-.cursor--blur.on-media .cursor__dot {
-  background: transparent;
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-}
-.cursor--blur.on-text .cursor__dot, .cursor--blur.on-link .cursor__dot { width: 72px; height: 72px; margin: -36px 0 0 -36px; }
-.cursor--blur.on-text .cursor__dot { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-.cursor--blur.on-media .cursor__dot { width: 140px; height: 140px; margin: -70px 0 0 -70px; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-.cursor--blur.on-media .cursor__label { opacity: 0; }
+/* sopra la riga di anteprime: cerchio pieno (nero, bianco in dark mode), grande come sui testi */
+.cursor.on-row { mix-blend-mode: normal; }
+.cursor.on-row .cursor__dot { width: 46px; height: 46px; margin: -23px 0 0 -23px; background: #000; }
+html.dark .cursor.on-row .cursor__dot { background: #fff; }
 
 /* --------------------------------------------------------------------------
    Scorrimento: testi e blocchi entrano salendo piano, le immagini si muovono

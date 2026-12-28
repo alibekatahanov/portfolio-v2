@@ -2,13 +2,11 @@
    PROVE: dark mode, cursore, animazioni allo scorrimento (stile in fx.css).
    Per confrontare senza toccare nulla, si aggiungono all'indirizzo:
      ?fx=off       sito senza le prove (vale finché non si chiude la scheda; ?fx=on le rimette)
-     ?cursor=blur  cursore che sfuma il contenuto (?cursor=invert torna a quello normale)
    ========================================================================== */
 (() => {
   const q = new URLSearchParams(location.search);
   const ss = sessionStorage;
   if (q.has("fx")) ss.setItem("fx", q.get("fx"));
-  if (q.has("cursor")) ss.setItem("cursor", q.get("cursor"));
   if (ss.getItem("fx") === "off") return;
 
   const root = document.documentElement;
@@ -18,7 +16,7 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.addEventListener("DOMContentLoaded", () => {
     themeButton();
-    if (matchMedia("(hover: hover) and (pointer: fine)").matches) cursor(ss.getItem("cursor") === "blur");
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches) cursor();
     if (!still) { reveal(); parallax(); }
   });
 
@@ -51,12 +49,12 @@
   /* ------------------------------------------------------------------------
      Cursore: cerchio pieno che segue il mouse con un minimo di ritardo.
      Sopra testi e link cresce e inverte i colori; sopra le immagini
-     cliccabili dice "View", sopra la riga di anteprime "Drag".
+     cliccabili dice "View"; sopra la riga di anteprime resta un cerchio pieno.
      ------------------------------------------------------------------------ */
-  function cursor(blur) {
+  function cursor() {
     root.classList.add("fx-cursor");
     document.body.insertAdjacentHTML("beforeend",
-      `<div class="cursor is-hidden${blur ? " cursor--blur" : ""}" aria-hidden="true"><div class="cursor__dot"><span class="cursor__label"></span></div></div>`);
+      `<div class="cursor is-hidden" aria-hidden="true"><div class="cursor__dot"><span class="cursor__label"></span></div></div>`);
     const el = document.querySelector(".cursor");
     const label = el.querySelector(".cursor__label");
     let mx = -100, my = -100, x = -100, y = -100, first = true;
@@ -77,16 +75,15 @@
       requestAnimationFrame(loop);
     })();
 
-    const STATES = ["on-text", "on-link", "on-media"];
+    const STATES = ["on-text", "on-link", "on-media", "on-row"];
     const set = (state, word = "") => {
       STATES.forEach(s => el.classList.toggle(s, s === state));
       if (word) label.textContent = word;
     };
     document.addEventListener("mouseover", e => {
       const t = e.target;
-      if (t.closest(".row")) return set("on-media", t.closest("a.thumb") ? "View" : "Drag");
+      if (t.closest(".row")) return set("on-row");
       if (t.closest("a.card")) return set("on-media", "View");
-      if (blur && t.closest(".card__img, .gallery img, .gallery video")) return set("on-media");
       if (t.closest("a, button")) return set("on-link");
       if (t.closest("p, h1, h2, li")) return set("on-text");
       set(null);
