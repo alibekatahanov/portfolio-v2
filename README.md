@@ -2,8 +2,8 @@
 
 Bozza del nuovo portfolio di Alibek Atahanov. HTML, CSS e JavaScript semplici, senza build.
 
-- `index.html`: home, pagina unica (presentazione, riga di anteprime, Selected work, Services, contatti)
-- `info.html`: pagina Info (About Alibek, riga di anteprime, Services, contatti in fondo con `#contact`)
+- `index.html`: home, pagina unica (presentazione, riga di anteprime, Selected work, contatti)
+- `info.html`: pagina Contact (About Alibek, riga di anteprime, Services, contatti in fondo con `#contact`)
 - `project.html`: pagina progetto, per ora solo Waso (`project.html?p=waso`)
 - `projects.js`: testi, dati e media dei progetti (stesso formato del sito attuale, generato da `tools/build.ps1`)
 - `img/`: immagini e video dei progetti
@@ -33,11 +33,11 @@ I browser tengono in memoria `style.css`, `main.js` e `projects.js` per circa 10
 
 ### Versione attuale (terza, aggiornata), dai mockup di Alibek
 - Font unico: Bricolage Grotesque (Google Fonts).
-- Header fisso: "Alibek Atahanov" a sinistra (porta alla home), "Spatial Designer" a destra (porta a Info). Nella pagina progetto a destra c'è il nome del progetto. Linea sotto.
-- Footer fisso: "©2027" a sinistra, "Say Hi" a destra (porta ai contatti in fondo a Info, `info.html#contact`).
-- Home, tutto in una pagina: presentazione con "more" (porta a Info), riga di anteprime, paragrafo (lorem ipsum), "Selected work" con la griglia di 12 copertine (3 colonne), "Services" apribili, frase "Let's shape your next space, collaborate, or get a coffee and not talk about work." con Instagram, email, telefono, CV.
-- Info: "About Alibek" con tre paragrafi (lorem ipsum), la riga di anteprime (con altre foto), Services, contatti.
-- Riga di anteprime (home e Info): tutte della stessa misura, scorre sempre, anche col mouse sopra; si trascina a destra o a sinistra e, lasciata, rallenta con inerzia fino a tornare alla velocità normale. Dopo un trascinamento il clic non apre il progetto.
+- Header fisso: "Alibek Atahanov" a sinistra e "Spatial Designer" a destra, tutti e due portano alla home. Nella pagina progetto a destra c'è il nome del progetto. Linea sotto.
+- Footer fisso: "©2027" a sinistra, "Contact" a destra (porta alla pagina Contact, `info.html`; se si è già lì, ai contatti in fondo). Alla pagina Contact si arriva anche da "more" in home.
+- Home, tutto in una pagina: presentazione con "more" (porta a Contact), riga di anteprime, paragrafo (lorem ipsum), "Selected work" con la griglia di 12 copertine (3 colonne), frase "Let's shape your next space, collaborate, or get a coffee and not talk about work." con Instagram, email, telefono, CV.
+- Contact (`info.html`): "About Alibek" con tre paragrafi (lorem ipsum), la riga di anteprime (con altre foto), Services, contatti.
+- Riga di anteprime (home e Contact): tutte della stessa misura, scorre sempre, anche col mouse sopra; si trascina a destra o a sinistra e, lasciata, rallenta con inerzia fino a tornare alla velocità normale. Dopo un trascinamento il clic non apre il progetto.
 - Ordine dei progetti: Guido Gobino, Waso, Münger, Fiamma, AlManshiyah, Sport e Salute, Dr. Max, Exhibition Stands, Encuentro, Symbiotic Stories, Visual Diary, Inspirations.
 - Solo Waso ha la sua pagina; le altre anteprime non sono cliccabili. Münger, Dr. Max e Inspirations non hanno ancora immagini (riquadro grigio).
 - Pagina Waso: scheda con 6 dati, titolo su due righe, testo diviso in due, galleria con immagini a tutta larghezza e coppie affiancate. È provvisoria: Alibek preparerà una pagina ad hoc per ogni progetto e la manderà.
@@ -48,7 +48,7 @@ I browser tengono in memoria `style.css`, `main.js` e `projects.js` per circa 10
 
 ### Da sistemare o confermare
 - Didascalie lette dal mockup, piccole e poco leggibili: da confermare l'anno di Dr. Max (2024) e la didascalia di Inspirations (vuota).
-- Testi lorem ipsum in home e Info; testi dei servizi scritti come segnaposto.
+- Testi lorem ipsum in home e Contact; testi dei servizi scritti come segnaposto.
 - Symbiotic Stories: in `projects.js` il testo è quello di Encuentro, e probabilmente anche Competition, Result e Year.
 - In `projects.js` sono state corrette a mano le dimensioni di 5 immagini `.webp` di Al Manshiyah e di 4 video quadrati di Visual Diary, lette male da `tools/build.ps1`: lo script va corretto.
 - Lavoro in corso, fatto da Alibek: uniformare le immagini dei progetti e preparare le pagine dei singoli progetti.

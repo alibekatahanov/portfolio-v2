@@ -46,8 +46,8 @@ const projects = LIST.map(item => {
 
 /* ==========================================================================
    Header e footer (uguali su tutte le pagine)
-   "Spatial Designer" in alto e "Say Hi" in basso portano alla pagina Info,
-   "Say Hi" direttamente ai contatti in fondo.
+   "Alibek Atahanov" e "Spatial Designer" in alto portano alla home,
+   "Contact" in basso porta alla pagina Contact (info.html); se si è già lì, ai contatti in fondo.
    ========================================================================== */
 const page = document.body.dataset.page;
 const right = document.body.dataset.title;
@@ -55,12 +55,12 @@ const right = document.body.dataset.title;
 document.body.insertAdjacentHTML("afterbegin", `
   <header class="header"><div class="header__in">
     <a href="index.html">Alibek Atahanov</a>
-    ${right ? `<span data-right>${right}</span>` : '<a href="info.html">Spatial Designer</a>'}
+    ${right ? `<span data-right>${right}</span>` : '<a href="index.html">Spatial Designer</a>'}
   </div></header>`);
 document.body.insertAdjacentHTML("beforeend", `
   <footer class="footer"><div class="footer__in">
     <span>©2027</span>
-    <a href="${page === "info" ? "#contact" : "info.html#contact"}">Say Hi</a>
+    <a href="${page === "info" ? "#contact" : "info.html"}">Contact</a>
   </div></footer>`);
 
 // spazio per header e footer fissi
@@ -191,7 +191,7 @@ function initContact(el) {
 
 document.querySelectorAll("[data-services]").forEach(initServices);
 document.querySelectorAll("[data-contact]").forEach(initContact);
-// arrivando da "Say Hi" (info.html#contact) la sezione esiste solo ora: ci si sposta lì
+// arrivando da un link a info.html#contact la sezione esiste solo ora: ci si sposta lì
 if (location.hash === "#contact") requestAnimationFrame(() => document.getElementById("contact")?.scrollIntoView());
 
 /* ==========================================================================
