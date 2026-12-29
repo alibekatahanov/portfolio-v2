@@ -164,13 +164,52 @@ a.card:hover .card__img img { transform: scale(1.03); }
    Mobile
    ========================================================================== */
 @media (max-width: 760px) {
-  :root { --gap: 6px; --pad: 8px; }
-  .intro, .p-text, .service__body p { max-width: none; padding: 0 6vw; }
-  .thumb { width: 44vw; }
-  .grid { grid-template-columns: 1fr 1fr; gap: 18px var(--gap); }
-  .card__cap span { display: block; margin: .1em 0 0; }
+  /* misure prese dal mockup mobile di Alibek, in proporzione alla larghezza dello schermo */
+  :root {
+    --pad: 1.1vw; --gap: .6vw;
+    --text: max(2.15vw, 12px);          /* paragrafi: nel mockup 2.15vw, qui mai sotto 12px per leggibilità */
+    --foot: max(2.9vw, 11px);
+  }
+  /* header su due righe, centrate, con la linea in mezzo */
+  .header__in {
+    flex-direction: column; align-items: stretch; text-align: center;
+    font-size: 9.9vw; border-bottom: 0; padding-bottom: .1em;
+  }
+  .header__in > a:first-child { border-bottom: 1px solid var(--line); }
+  .header__in > :nth-child(2) { padding-top: .05em; }
+
+  .intro, .p-text, .service__body p { max-width: none; padding: 0 14vw; }
+  .intro { line-height: 1.28; }
+  .home-intro, .info-top { padding-top: 11.7vw; }
+  .more { margin-top: 3vw; font-size: max(2vw, 11px); }
+  .home .row { margin-top: 10.5vw; }
+  .home-text { margin-top: 12.2vw; }
+  .thumb { width: 20.8vw; }
+
+  .section-title, .services h2 { font-size: 9.5vw; }
+  .section-title { margin: 5.4vw 0 8.2vw; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 2.6vw .7vw; }
+  .card__cap { margin-top: .3vw; font-size: max(2.8vw, 11px); }
+
+  /* pagina Contact: senza titolo, come nel mockup */
+  .info-top .section-title { display: none; }
+  .info-top .intro + .intro { margin-top: 1.28em; }
+  .info .row { margin-top: 14.8vw; }
+  .services { margin-top: 15.45vw; }
+  .services h2 { margin-bottom: 7.4vw; }
+  .service button { padding: 0; height: 12.9vw; font-size: 4.5vw; }
+  .service__body p:last-child { padding-bottom: 5vw; }
+
+  .contact { padding: 23.2vw var(--pad) 17vw; }
+  .services + .contact { padding-top: 20.3vw; }
+  .contact h2 { font-size: 7vw; line-height: 1; }
+  .contact ul { margin-top: 7.75vw; font-size: 3.7vw; }
+
+  .footer__in { position: relative; padding: 0 0 .25em; }
+
   .facts { grid-template-columns: repeat(3, 1fr); row-gap: 18px; width: auto; padding: 0 6vw; margin-top: 28px; }
+  .p-text { padding: 0 8vw; }
   .gallery .wide { height: calc((100vw - 2 * var(--pad)) / 1.6); }
   .gallery .pair { height: auto; grid-template-columns: 1fr; }
   .gallery .pair > * { aspect-ratio: 4 / 3; height: auto; }
-  
+}

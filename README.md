@@ -42,6 +42,15 @@ I browser tengono in memoria `style.css`, `main.js` e `projects.js` per circa 10
 - Solo Waso ha la sua pagina; le altre anteprime non sono cliccabili. Münger, Dr. Max e Inspirations non hanno ancora immagini (riquadro grigio).
 - Pagina Waso: scheda con 6 dati, titolo su due righe, testo diviso in due, galleria con immagini a tutta larghezza e coppie affiancate. È provvisoria: Alibek preparerà una pagina ad hoc per ogni progetto e la manderà.
 
+### Versione mobile (sotto 760 px di larghezza), dal mockup di Alibek
+- Misure prese dal mockup in proporzione alla larghezza dello schermo (vw), confrontate al pixel.
+- Header su due righe centrate: "Alibek Atahanov", linea, "Spatial Designer" (o il nome del progetto).
+- Paragrafi: nel mockup sono 2.15vw (circa 8 px su un telefono), qui mai sotto 12 px per leggibilità; per questo vanno su più righe.
+- Riga di anteprime piccola come nel mockup (20.8vw), griglia a 2 colonne con didascalia su una riga.
+- Pagina Contact senza il titolo "About Alibek", come nel mockup.
+- La pallina della dark mode sul telefono sta al centro del footer, tra "©2027" e "Contact".
+- La pagina progetto non era nel mockup: è rimasta come prima, adattata ai nuovi margini.
+
 ### Versioni precedenti scartate
 - Prima versione con griglia a metà schermo e angoli; seconda ispirata a studioandjones.com (Inter + Newsreader, footer nero); prima stesura della terza con pagine About e Contact separate: tutto nella cronologia di GitHub.
 - Prova con modellino 3D girabile (three.js e file `.glb`): fatta e poi rimossa.

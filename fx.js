@@ -34,6 +34,12 @@
         </svg>
       </button>`);
     const btn = head.querySelector(".theme-btn");
+    // sul telefono il bottone va al centro del footer, tra ©2027 e Contact
+    const foot = document.querySelector(".footer__in");
+    const phone = matchMedia("(max-width: 760px)");
+    const place = () => (phone.matches && foot ? foot : head).append(btn);
+    place();
+    phone.addEventListener("change", place);
     const sync = () => btn.setAttribute("aria-pressed", String(root.classList.contains("dark")));
     sync();
     btn.addEventListener("click", () => {
@@ -139,7 +145,7 @@
         if (r.bottom < -100 || r.top > vh + 100) continue;
         // -1 quando l'elemento entra dal basso, 0 al centro dello schermo, 1 quando esce in alto
         const p = Math.max(-1, Math.min(1, (vh / 2 - (r.top + r.height / 2)) / (vh / 2 + r.height / 2)));
-        const d = it.px != null ? p * it.px : p * r.height * it.amount;
+        const d = it.px != null ? p * it.px * Math.min(1, innerWidth / 1440) : p * r.height * it.amount;   // titoli: spostamento in proporzione allo schermo
         it.n.style.setProperty("--py", d.toFixed(1) + "px");
       }
     }
