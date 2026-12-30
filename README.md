@@ -49,6 +49,7 @@ I browser tengono in memoria `style.css`, `main.js` e `projects.js` per circa 10
 - Riga di anteprime piccola come nel mockup (20.8vw), griglia a 2 colonne con didascalia su una riga.
 - Pagina Contact senza il titolo "About Alibek", come nel mockup.
 - La pallina della dark mode sul telefono sta al centro del footer, tra "©2027" e "Contact".
+- Footer da telefono: sempre visibile, alto 46 px, linea da bordo a bordo e testi rientrati di 4vw; "Contact" si tocca su tutta l'altezza (circa 87 × 44 px); spazio di sicurezza per la barra di sistema dell'iPhone (`viewport-fit=cover` nelle pagine). Idea per dopo: nasconderlo mentre si scorre verso il basso.
 - La pagina progetto non era nel mockup: è rimasta come prima, adattata ai nuovi margini.
 
 ### Versioni precedenti scartate

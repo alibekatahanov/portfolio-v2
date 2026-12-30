@@ -205,7 +205,15 @@ a.card:hover .card__img img { transform: scale(1.03); }
   .contact h2 { font-size: 7vw; line-height: 1; }
   .contact ul { margin-top: 7.75vw; font-size: 3.7vw; }
 
-  .footer__in { position: relative; padding: 0 0 .25em; }
+  /* footer da telefono: linea da bordo a bordo, testi rientrati, barra alta 46px
+     e sopra la barra di sistema dell'iPhone (safe area) */
+  .footer { padding: 0 var(--pad) env(safe-area-inset-bottom); }
+  .footer__in {
+    position: relative; height: 46px; padding: 0 4vw;
+    font-size: max(3.3vw, 13px);
+  }
+  /* "Contact" si tocca su tutta l'altezza della barra e fino al bordo dello schermo */
+  .footer__in a { padding: 14px 4vw 14px 6vw; margin: 0 -4vw 0 -6vw; }
 
   .facts { grid-template-columns: repeat(3, 1fr); row-gap: 18px; width: auto; padding: 0 6vw; margin-top: 28px; }
   .p-text { padding: 0 8vw; }
