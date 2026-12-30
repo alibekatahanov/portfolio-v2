@@ -20,7 +20,7 @@ html.theme-anim .header__in, html.theme-anim .footer__in {
 .header__in { position: relative; }
 .theme-btn {
   position: absolute; left: 50%; top: 50%;
-  width: .3em; height: .3em; margin: -.2em 0 0 -.15em;
+  width: .38em; height: .38em; margin: -.25em 0 0 -.19em;
   padding: 0; line-height: 0;
 }
 .footer .theme-btn { width: .85em; height: .85em; margin: -.425em 0 0 -.425em; }

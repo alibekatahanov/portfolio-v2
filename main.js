@@ -47,7 +47,7 @@ const projects = LIST.map(item => {
 /* ==========================================================================
    Header e footer (uguali su tutte le pagine)
    "Alibek Atahanov" e "Spatial Designer" in alto portano alla home,
-   "Contact" in basso porta alla pagina Contact (info.html); se si è già lì, ai contatti in fondo.
+   "About" in basso porta alla pagina About (info.html).
    ========================================================================== */
 const page = document.body.dataset.page;
 const right = document.body.dataset.title;
@@ -60,7 +60,7 @@ document.body.insertAdjacentHTML("afterbegin", `
 document.body.insertAdjacentHTML("beforeend", `
   <footer class="footer"><div class="footer__in">
     <span>©2027</span>
-    <a href="${page === "info" ? "#contact" : "info.html"}">Contact</a>
+    <a href="info.html">About</a>
   </div></footer>`);
 
 // spazio per header e footer fissi
