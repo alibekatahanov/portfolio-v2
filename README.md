@@ -4,11 +4,11 @@ Bozza del nuovo portfolio di Alibek Atahanov. HTML, CSS e JavaScript semplici, s
 
 - `index.html`: home, pagina unica (presentazione, riga di anteprime, Selected work, contatti)
 - `info.html`: pagina About (About Alibek, riga di anteprime, Services, contatti in fondo con `#contact`)
-- `project.html`: pagina progetto, per ora solo Waso (`project.html?p=waso`)
+- `project.html`: pagina progetto, una per ogni progetto (`project.html?p=cartella`, per esempio `?p=waso`)
 - `projects.js`: testi, dati e media dei progetti (stesso formato del sito attuale, generato da `tools/build.ps1`)
 - `img/`: immagini e video dei progetti
 - `docs/`: CV in PDF
-- `main.js`: ordine e didascalie dei progetti (`LIST`), impaginazione di Waso (`WASO_LAYOUT`), testi dei servizi (`SERVICES`), contatti, header, footer, riga trascinabile
+- `main.js`: ordine e didascalie dei progetti (`LIST`, con l'impaginazione a mano di Waso), galleria automatica (`autoLayout`), testi dei servizi (`SERVICES`), contatti, header, footer, riga trascinabile
 - `style.css`: stile
 - `fx.css` e `fx.js`: PROVE di dark mode, cursore e animazioni allo scorrimento (vedi sotto)
 
@@ -40,8 +40,17 @@ I browser tengono in memoria `style.css`, `main.js` e `projects.js` per circa 10
 - About (`info.html`): "About Alibek" con tre paragrafi (lorem ipsum), la riga di anteprime (con altre foto), Services, contatti.
 - Riga di anteprime (home e About): tutte della stessa misura, scorre sempre, anche col mouse sopra; si trascina a destra o a sinistra e, lasciata, rallenta con inerzia fino a tornare alla velocità normale. Dopo un trascinamento il clic non apre il progetto.
 - Ordine dei progetti: Guido Gobino, Waso, Münger, Fiamma, AlManshiyah, Sport e Salute, Dr. Max, Exhibition Stands, Encuentro, Symbiotic Stories, Visual Diary, Inspirations.
-- Solo Waso ha la sua pagina; le altre anteprime non sono cliccabili. Münger, Dr. Max e Inspirations non hanno ancora immagini (riquadro grigio).
+- Tutti i progetti con immagini hanno la loro pagina (vedi sotto).
 - Pagina Waso: scheda con 6 dati su 6 colonne allineate ai margini e alla griglia della home (ogni colonna della home divisa in due), titolo su due righe, testo diviso in due, galleria con immagini a tutta larghezza e coppie affiancate. È provvisoria: Alibek preparerà una pagina ad hoc per ogni progetto e la manderà.
+
+### Progetti del vecchio sito (dicembre 2026), in attesa dei nuovi
+- Tutti i progetti con immagini hanno la loro pagina: Guido Gobino, Waso, Fiamma, Oreo Deli (aggiunto dal vecchio sito), AlManshiyah, Sport e Salute, Exhibition Stands, Encuentro, Symbiotic Stories, Visual Diary. Testi, schede e immagini vengono dal vecchio sito (`projects.js`).
+- Münger, Dr. Max e Inspirations restano in `LIST` con `slug: null` e per ora non compaiono: basta dare loro una cartella di immagini e i dati per farli apparire.
+- Waso tiene titolo, scheda e galleria scelti dal mockup (in `LIST`). Gli altri usano il sottotitolo del vecchio sito come titolo.
+- La galleria degli altri progetti si compone da sola in base alle proporzioni: una riga grande (orizzontale 2:1, o panoramica intera) alternata a un gruppo (2 orizzontali 16:9, 2 quadrate, 3 verticali 4:5). Il secondo paragrafo va dopo le prime due righe.
+- Testo "TBA" (Oreo Deli, Sport e Salute): non si mostra.
+- Symbiotic Stories: nel vecchio sito testo, Competition e Result sono quelli di Encuentro, quindi qui sono nascosti finché non arrivano quelli giusti.
+- About: i tre paragrafi del vecchio sito al posto del lorem ipsum. In home il paragrafo lorem ipsum sotto la riga di anteprime è stato tolto.
 
 ### Versione mobile (sotto 760 px di larghezza), dal mockup di Alibek
 - Misure prese dal mockup in proporzione alla larghezza dello schermo (vw), confrontate al pixel.
@@ -59,7 +68,7 @@ I browser tengono in memoria `style.css`, `main.js` e `projects.js` per circa 10
 
 ### Da sistemare o confermare
 - Didascalie lette dal mockup, piccole e poco leggibili: da confermare l'anno di Dr. Max (2024) e la didascalia di Inspirations (vuota).
-- Testi lorem ipsum in home e About; testi dei servizi scritti come segnaposto.
+- Testi dei servizi scritti come segnaposto.
 - Symbiotic Stories: in `projects.js` il testo è quello di Encuentro, e probabilmente anche Competition, Result e Year.
 - In `projects.js` sono state corrette a mano le dimensioni di 5 immagini `.webp` di Al Manshiyah e di 4 video quadrati di Visual Diary, lette male da `tools/build.ps1`: lo script va corretto.
 - Lavoro in corso, fatto da Alibek: uniformare le immagini dei progetti e preparare le pagine dei singoli progetti.

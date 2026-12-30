@@ -131,6 +131,20 @@ a.card:hover .card__img img { transform: scale(1.03); }
 .gallery .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
 .gallery img, .gallery video { width: 100%; height: 100%; object-fit: cover; background: #ececec; }
 .gallery .p-text { margin: 6.5vw auto; }
+/* moduli della galleria automatica (vedi autoLayout in main.js) */
+.gallery .g { display: grid; gap: var(--gap); }
+.gallery .cell { overflow: hidden; background: #ececec; }
+.gallery .g-a { aspect-ratio: 2 / 1; }
+.gallery .g-a .cell, .gallery .pano .cell { height: 100%; }
+.gallery .g-b { grid-template-columns: 1fr 1fr; }
+.gallery .g-b .cell { aspect-ratio: 16 / 9; }
+.gallery .g-c { grid-template-columns: 1fr 1fr; }
+.gallery .g-c .cell { aspect-ratio: 1; }
+.gallery .g-d { grid-template-columns: repeat(3, 1fr); }
+.gallery .g-d .cell { aspect-ratio: 4 / 5; }
+.gallery .g-one { grid-template-columns: repeat(3, 1fr); }
+.gallery .g-one .cell { grid-column: 2; aspect-ratio: 4 / 5; }
+.gallery .g-j { display: flex; }
 .gallery + .end { height: 6vw; }
 
 /* ==========================================================================
@@ -222,4 +236,10 @@ a.card:hover .card__img img { transform: scale(1.03); }
   .gallery .wide { height: calc((100vw - 2 * var(--pad)) / 1.6); }
   .gallery .pair { height: auto; grid-template-columns: 1fr; }
   .gallery .pair > * { aspect-ratio: 4 / 3; height: auto; }
+  .gallery .g-b, .gallery .g-c, .gallery .g-d { grid-template-columns: 1fr; }
+  .gallery .g-a { aspect-ratio: 16 / 10; }
+  .gallery .g-one { grid-template-columns: 1fr; }
+  .gallery .g-one .cell { grid-column: 1; }
+  .gallery .g-j { flex-direction: column; }
+  .gallery .g-j .cell { flex: none !important; }
 }

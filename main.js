@@ -2,33 +2,36 @@
    Dati
    Immagini, testi e schede arrivano da projects.js (window.PROJECTS), lo stesso
    formato del sito attuale. Qui sotto: ordine dei progetti, nomi brevi e
-   didascalie della home. "slug" è la cartella in img/ (null = ancora senza immagini).
+   didascalie della home. "slug" è la cartella in img/ (null = ancora senza immagini:
+   il progetto per ora non compare). Ogni progetto con immagini ha la sua pagina.
    ========================================================================== */
 const LIST = [
   { slug: "guido-gobino",       name: "Guido Gobino",      cap: "Retail, 2026" },
-  { slug: "waso",               name: "Waso",              cap: "Retail, 2026", page: true },
+  { slug: "waso",               name: "Waso",              cap: "Retail, 2026",
+    // Waso: titolo, scheda e galleria scelti dal mockup (gli altri progetti usano i dati del vecchio sito)
+    title: "Waso: asian fast-food format in Italy<br>First opening in Ravenna",
+    meta: { Agency: "CBA Italy", Client: "Waso", City: "Ravenna, Italy", Field: "Retail Design", Status: "Completed", Year: "2026" },
+    layout: [
+      ["wide", "01.jpg"],
+      ["pair", "07.jpg", "08.jpg"],
+      ["text"],
+      ["wide", "04.jpg"],
+      ["pair", "02.jpg", "10.jpg"],
+      ["wide", "05.mp4"],
+      ["pair", "11.jpg", "09.mp4"],
+    ] },
   { slug: null,                 name: "Münger",            cap: "Retail, 2026" },
   { slug: "fiamma",             name: "Fiamma",            cap: "Retail, 2026" },
+  { slug: "oreo-deli",          name: "Oreo Deli",         cap: "Retail, 2026" },
   { slug: "almanshiyah-market", name: "AlManshiyah",       cap: "Installation, 2022" },
   { slug: "sport-e-salute",     name: "Sport e Salute",    cap: "Interior, 2025" },
   { slug: null,                 name: "Dr. Max",           cap: "Retail, 2024" },
   { slug: "cba-stand-design",   name: "Exhibition Stands", cap: "Temporary" },
   { slug: "encuentro",          name: "Encuentro",         cap: "Installation, 2022" },
-  { slug: "symbiotic-stories",  name: "Symbiotic Stories", cap: "Research, 2021" },
+  // Symbiotic Stories: nel vecchio sito testo, Competition e Result sono quelli di Encuentro, quindi qui non si mostrano
+  { slug: "symbiotic-stories",  name: "Symbiotic Stories", cap: "Research, 2021", noText: true, hideMeta: ["Competition", "Result"] },
   { slug: "visual-diary",       name: "Visual Diary",      cap: "CGI, 2020 – Ongoing" },
   { slug: null,                 name: "Inspirations",      cap: "" },
-];
-
-// Pagina di Waso: impaginazione della galleria (file in img/waso/).
-// wide = a tutta larghezza, pair = due affiancate, text = secondo paragrafo
-const WASO_LAYOUT = [
-  ["wide", "01.jpg"],
-  ["pair", "07.jpg", "08.jpg"],
-  ["text"],
-  ["wide", "04.jpg"],
-  ["pair", "02.jpg", "10.jpg"],
-  ["wide", "05.mp4"],
-  ["pair", "11.jpg", "09.mp4"],
 ];
 
 const EMAIL = "alibek.atahanov@gmail.com";
@@ -38,10 +41,11 @@ const CV = "docs/Alibek-Atahanov-CV.pdf";
 
 const ratio = m => m.w / m.h;
 const DATA = Object.fromEntries((window.PROJECTS || []).map(p => [p.media[0].src.split("/")[1], p]));
-const projects = LIST.map(item => {
-  const p = item.slug && DATA[item.slug];
-  const images = p ? p.media.filter(m => m.type === "image" && ratio(m) > 0.6 && ratio(m) < 1.9) : [];
-  return { ...item, data: p, cover: images[0], second: images[1] || images[0], href: item.page ? `project.html?p=${item.slug}` : null };
+// i progetti ancora senza immagini (slug: null) per ora non compaiono sul sito
+const projects = LIST.filter(item => item.slug && DATA[item.slug]).map(item => {
+  const p = DATA[item.slug];
+  const images = p.media.filter(m => m.type === "image" && ratio(m) > 0.6 && ratio(m) < 1.9);
+  return { ...item, data: p, cover: images[0], second: images[1] || images[0], href: `project.html?p=${item.slug}` };
 });
 
 /* ==========================================================================
@@ -50,12 +54,11 @@ const projects = LIST.map(item => {
    "About" in basso porta alla pagina About (info.html).
    ========================================================================== */
 const page = document.body.dataset.page;
-const right = document.body.dataset.title;
 
 document.body.insertAdjacentHTML("afterbegin", `
   <header class="header"><div class="header__in">
     <a href="index.html">Alibek Atahanov</a>
-    ${right ? `<span data-right>${right}</span>` : '<a href="index.html">Spatial Designer</a>'}
+    ${page === "project" ? "<span data-right></span>" : '<a href="index.html">Spatial Designer</a>'}
   </div></header>`);
 document.body.insertAdjacentHTML("beforeend", `
   <footer class="footer"><div class="footer__in">
@@ -195,28 +198,81 @@ document.querySelectorAll("[data-contact]").forEach(initContact);
 if (location.hash === "#contact") requestAnimationFrame(() => document.getElementById("contact")?.scrollIntoView());
 
 /* ==========================================================================
-   PROGETTO (per ora solo Waso)
+   PROGETTO: una pagina per ogni progetto (project.html?p=cartella)
+   Scheda, titolo e testo da projects.js. La galleria si compone da sola in base
+   alle proporzioni delle immagini, alternando una riga grande e un gruppo:
+     A  una orizzontale a tutta larghezza, tagliata 2:1 (le panoramiche restano intere)
+     B  due orizzontali affiancate, 16:9
+     C  due quadrate affiancate, 1:1
+     D  tre verticali affiancate, 4:5
+   (una quadrata o verticale rimasta sola si affianca a un'orizzontale, alte uguali)
+   Un progetto può avere la sua impaginazione scritta a mano (layout, come Waso).
    ========================================================================== */
+function autoLayout(media) {
+  const r = m => (m.w && m.h ? m.w / m.h : 16 / 9);   // senza misure: come un video 16:9
+  const pano = [], land = [], square = [], tall = [];
+  media.forEach(m => (r(m) > 2.2 ? pano : r(m) >= 1.3 ? land : r(m) >= 0.9 ? square : tall).push(m));
+  const rows = [];
+  let big = true;
+  while (pano.length + land.length + square.length + tall.length) {
+    if (big && (pano.length || land.length)) {
+      const m = pano.length ? pano.shift() : land.shift();
+      rows.push(r(m) > 2.2 ? { kind: "pano", items: [m], ratio: r(m) } : { kind: "g-a", items: [m] });
+    } else if (tall.length >= 3) rows.push({ kind: "g-d", items: tall.splice(0, 3) });
+    else if (square.length + tall.length >= 2) rows.push({ kind: "g-c", items: [...square, ...tall].slice(0, 2).map(m => (square.includes(m) ? square.splice(square.indexOf(m), 1) : tall.splice(tall.indexOf(m), 1))[0]) });
+    else if (land.length >= 2) rows.push({ kind: "g-b", items: land.splice(0, 2) });
+    // una sola quadrata o verticale: affiancata a un'orizzontale, tutte e due intere e alte uguali
+    else if (square.length + tall.length === 1 && land.length) rows.push({ kind: "g-j", items: [land.shift(), (square.length ? square : tall).shift()] });
+    else {
+      const m = [...pano, ...land, ...square, ...tall][0];
+      [pano, land, square, tall].forEach(list => list.includes(m) && list.splice(list.indexOf(m), 1));
+      rows.push(r(m) >= 1.3 ? { kind: "g-a", items: [m] } : { kind: "g-one", items: [m] });
+    }
+    big = !big;
+  }
+  if (rows.length > 2) rows.splice(2, 0, { kind: "text" });   // secondo paragrafo dopo le prime due righe
+  return rows;
+}
+
 function initProject() {
-  const p = projects.find(x => x.page && x.slug === new URLSearchParams(location.search).get("p")) || projects.find(x => x.page);
+  const p = projects.find(x => x.slug === new URLSearchParams(location.search).get("p")) || projects[0];
+  const d = p.data;
   document.title = `${p.name} — Alibek Atahanov`;
   document.querySelector("[data-right]").textContent = p.name;
 
-  const dir = `img/${p.slug}/`;
-  const media = file => file.endsWith(".mp4")
-    ? `<video src="${dir}${file}" autoplay muted loop playsinline preload="metadata"></video>`
-    : `<img src="${dir}${file}" alt="${p.name}" loading="lazy" decoding="async">`;
-  document.querySelector(".gallery").innerHTML = WASO_LAYOUT.map(([kind, ...files]) => {
-    if (kind === "text") return `<p class="p-text" data-text2></p>`;
-    return `<div class="${kind}">${files.map(media).join("")}</div>`;
-  }).join("");
+  const meta = Object.entries(p.meta || d.meta).filter(([k]) => !(p.hideMeta || []).includes(k));
+  document.querySelector(".facts").innerHTML = meta.map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join("");
+  document.querySelector(".p-title").innerHTML = p.title || d.sub;
+
+  const tag = m => m.type === "video" || m.src.endsWith(".mp4")
+    ? `<video src="${m.src}" autoplay muted loop playsinline preload="metadata"></video>`
+    : `<img src="${m.src}" alt="${p.name}" loading="lazy" decoding="async">`;
+  const gallery = document.querySelector(".gallery");
+  if (p.layout) {
+    const dir = `img/${p.slug}/`;
+    gallery.innerHTML = p.layout.map(([kind, ...files]) => kind === "text"
+      ? `<p class="p-text" data-text2></p>`
+      : `<div class="${kind}">${files.map(f => tag({ src: dir + f })).join("")}</div>`).join("");
+  } else {
+    gallery.innerHTML = autoLayout(d.media).map(row => {
+      if (row.kind === "text") return `<p class="p-text" data-text2></p>`;
+      const style = row.kind === "pano" ? ` style="aspect-ratio:${row.ratio.toFixed(3)}"` : "";
+      const cell = m => row.kind === "g-j"
+        ? `<div class="cell" style="flex:${(m.w / m.h).toFixed(3)} 1 0;aspect-ratio:${(m.w / m.h).toFixed(3)}">${tag(m)}</div>`
+        : `<div class="cell">${tag(m)}</div>`;
+      return `<div class="g ${row.kind}"${style}>${row.items.map(cell).join("")}</div>`;
+    }).join("");
+  }
 
   // il testo del progetto viene diviso in due: metà sopra la galleria, metà dopo le prime immagini
-  const sentences = p.data.text.join(" ").match(/[^.!?]+[.!?]+/g) || [];
-  const half = Math.ceil(sentences.length / 2);
-  document.querySelector("[data-text1]").textContent = sentences.slice(0, half).join(" ").trim();
-  const t2 = document.querySelector("[data-text2]");
-  if (t2) t2.textContent = sentences.slice(half).join(" ").trim();
+  const text = p.noText ? "" : d.text.join(" ").trim();
+  const sentences = text && text !== "TBA" ? text.match(/[^.!?]+[.!?]+["”’)]*\s*/g) || [text] : [];
+  const t1 = document.querySelector("[data-text1]"), t2 = document.querySelector("[data-text2]");
+  const half = t2 ? Math.ceil(sentences.length / 2) : sentences.length;   // galleria corta: tutto il testo sopra
+  t1.textContent = sentences.slice(0, half).join("").trim();
+  if (t2) t2.textContent = sentences.slice(half).join("").trim();
+  if (!t1.textContent) t1.remove();
+  if (t2 && !t2.textContent) t2.remove();
 }
 
 if (page === "home") initHome();
