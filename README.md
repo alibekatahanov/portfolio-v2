@@ -4,7 +4,9 @@ Bozza del nuovo portfolio di Alibek Atahanov. HTML, CSS e JavaScript semplici, s
 
 - `index.html`: home, pagina unica (presentazione, riga di anteprime, Selected work, contatti)
 - `info.html`: pagina About (About Alibek, riga di anteprime, Services, contatti in fondo con `#contact`)
-- `project.html`: pagina progetto, una per ogni progetto (`project.html?p=cartella`, per esempio `?p=waso`)
+- `waso.html`, `fiamma.html`...: una pagina vera per ogni progetto, scritta da `tools/pages.js` (non modificarle a mano)
+- `project.html`: vecchio indirizzo dei progetti (`project.html?p=waso`), porta alla pagina nuova (`waso.html`)
+- `tools/pages.js`: scrive le pagine dei progetti (vedi "Pagine dei progetti" sotto)
 - `projects.js`: testi, dati e media dei progetti (stesso formato del sito attuale, generato da `tools/build.ps1`)
 - `img/`: immagini e video dei progetti
 - `docs/`: CV in PDF
@@ -18,6 +20,15 @@ Pubblicato con GitHub Pages. La bozza non viene indicizzata dai motori di ricerc
 
 I browser tengono in memoria `style.css`, `main.js` e `projects.js` per circa 10 minuti. Per questo nelle pagine HTML i tre file hanno un numero di versione (`style.css?v=...`), che va cambiato a ogni modifica, in tutte le pagine: così il browser scarica subito la versione nuova.
 
+## Pagine dei progetti
+
+Ogni progetto ha la sua pagina HTML (`waso.html`...), con titolo, descrizione e foto dell'anteprima proprie: Google le legge e un link condiviso mostra il progetto. Le scrive `tools/pages.js` partendo da `projects.js`, da `LIST` in `main.js` e dalla testa di `index.html` (stili, versioni `?v=`, icone, `noindex` se c'è).
+
+Dopo ogni modifica a progetti, `main.js` o numeri di versione: `node tools/pages.js` (serve Node.js). Nel sito pubblico va lanciato lì, dopo la copia dei file: aggiorna anche `sitemap.xml`.
+
+- Descrizione: le prime frasi del testo del progetto (fino a circa 160 caratteri), o il sottotitolo se il testo manca.
+- Foto dell'anteprima: la copertina; se è `.webp` la prima `.jpg` orizzontale, perché LinkedIn non sempre mostra i `.webp`.
+
 ## Come lavorare con Alibek
 
 - Scrive in italiano: rispondere in italiano. I testi del sito sono in inglese.
@@ -30,7 +41,7 @@ I browser tengono in memoria `style.css`, `main.js` e `projects.js` per circa 10
 ### Sito pubblico (dal 30 dicembre 2026)
 - Il nuovo sito è online su https://alibekatahanov.xyz, dal repository `alibekatahanov.github.io` (ramo `main`). Il sito precedente è salvato nel ramo `sito-precedente` dello stesso repository.
 - portfolio-v2 resta come bozza per le prove, su https://alibekatahanov.xyz/portfolio-v2/, esclusa dai motori di ricerca.
-- Per pubblicare una modifica già provata qui: copiare in `alibekatahanov.github.io` i file cambiati (`index.html`, `info.html`, `project.html`, `main.js`, `style.css`, `fx.css`, `fx.js`, `projects.js`, `img/`, `docs/`, icone e `og-image.jpg`), togliendo dalle pagine HTML la riga `<meta name="robots" content="noindex, nofollow">`. Non toccare lì `CNAME` (lega il dominio), `robots.txt` e `sitemap.xml` (da aggiornare se cambiano i progetti).
+- Per pubblicare una modifica già provata qui: copiare in `alibekatahanov.github.io` i file cambiati (`index.html`, `info.html`, `project.html`, `tools/pages.js`, `main.js`, `style.css`, `fx.css`, `fx.js`, `projects.js`, `img/`, `docs/`, icone e `og-image.jpg`), togliendo da `index.html` e `info.html` la riga `<meta name="robots" content="noindex, nofollow">`, poi lanciare lì `node tools/pages.js` (riscrive le pagine dei progetti senza `noindex` e aggiorna `sitemap.xml`). Non toccare lì `CNAME` (lega il dominio), `robots.txt` e `sitemap.xml` (da aggiornare se cambiano i progetti).
 - `tools/build.ps1` (sul computer di Alibek) rigenera `projects.js` ma legge male le misure di alcuni `.webp` e `.mp4`: va corretto prima di riusarlo.
 - Descrizione del sito (Google e anteprima del link), scelta da Alibek: "Retail, interior and exhibition design by Alibek Atahanov, from scalable store formats to site-specific concepts and bespoke furniture." Nelle tre pagine HTML, con i dati `og:` per l'anteprima.
 - Anteprima del link: `og-image.jpg` (1200 × 630, nome e "Spatial Designer" su bianco, da Alibek).
