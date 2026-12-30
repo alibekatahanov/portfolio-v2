@@ -116,14 +116,14 @@ a.card:hover .card__img img { transform: scale(1.03); }
    ========================================================================== */
 .facts {
   list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--gap);
-  width: 84%; margin: 3.4vw auto 0;
+  padding: 0 var(--pad); margin-top: 3.4vw;            /* 6 colonne: ogni colonna della griglia in home divisa in due */
 }
 .facts li span { display: block; }
 .facts li span:first-child { font-size: clamp(8px, .62vw, 12px); text-transform: uppercase; color: var(--grey); letter-spacing: .02em; margin-bottom: .5em; }
 .facts li span:last-child { font-size: var(--text); font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; }
 .p-title {
   margin: 6.5vw auto 0; text-align: center;
-  font-size: var(--l); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15;
+  font-size: var(--l); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15;
 }
 .p-text { max-width: 52vw; margin: 5vw auto 6.5vw; font-size: var(--text); line-height: 1.3; text-align: center; }
 .gallery { display: flex; flex-direction: column; gap: var(--gap); padding: 0 var(--pad); }
@@ -216,7 +216,7 @@ a.card:hover .card__img img { transform: scale(1.03); }
   /* "Contact" si tocca su tutta l'altezza della barra e fino al bordo dello schermo */
   .footer__in a { padding: 14px 4vw 14px 6vw; margin: 0 -4vw 0 -6vw; }
 
-  .facts { grid-template-columns: repeat(3, 1fr); row-gap: 18px; width: auto; padding: 0 6vw; margin-top: 28px; }
+  .facts { grid-template-columns: repeat(3, 1fr); gap: 18px .7vw; padding: 0 var(--pad); margin-top: 28px; }
   .p-text { padding: 0 8vw; }
   .p-title { font-size: 5.6vw; }
   .gallery .wide { height: calc((100vw - 2 * var(--pad)) / 1.6); }

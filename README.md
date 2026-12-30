@@ -35,13 +35,13 @@ I browser tengono in memoria `style.css`, `main.js` e `projects.js` per circa 10
 - Font unico: Bricolage Grotesque (Google Fonts).
 - Header fisso: "Alibek Atahanov" a sinistra e "Spatial Designer" a destra, tutti e due portano alla home. Nella pagina progetto a destra c'è il nome del progetto. Linea sotto.
 - Footer fisso: "©2027" a sinistra, "About" a destra (porta alla pagina About, `info.html`). Alla pagina About si arriva anche da "more" in home.
-- Tipografia: solo due pesi, semibold (600) e regular (400). Tre misure principali: titoli grandi e nome nell'header (`--title`, 4.5vw, semibold), voci medie come servizi, contatti e titolo del progetto (`--l`, 2.25vw, regular), paragrafi (`--text`, 1.2vw, regular). Footer, didascalie e dati della scheda progetto in semibold.
+- Tipografia: solo due pesi, semibold (600) e regular (400). Tre misure principali: titoli grandi e nome nell'header (`--title`, 4.5vw, semibold), voci medie come servizi e contatti (`--l`, 2.25vw, regular; il titolo del progetto ha la stessa misura ma è semibold), paragrafi (`--text`, 1.2vw, regular). Footer, didascalie e dati della scheda progetto in semibold.
 - Home, tutto in una pagina: presentazione con "more" (porta ad About), riga di anteprime, paragrafo (lorem ipsum), "Selected work" con la griglia di 12 copertine (3 colonne), frase "Let's shape your next space, collaborate, or get a coffee and not talk about work." con Instagram, email, telefono, CV.
 - About (`info.html`): "About Alibek" con tre paragrafi (lorem ipsum), la riga di anteprime (con altre foto), Services, contatti.
 - Riga di anteprime (home e About): tutte della stessa misura, scorre sempre, anche col mouse sopra; si trascina a destra o a sinistra e, lasciata, rallenta con inerzia fino a tornare alla velocità normale. Dopo un trascinamento il clic non apre il progetto.
 - Ordine dei progetti: Guido Gobino, Waso, Münger, Fiamma, AlManshiyah, Sport e Salute, Dr. Max, Exhibition Stands, Encuentro, Symbiotic Stories, Visual Diary, Inspirations.
 - Solo Waso ha la sua pagina; le altre anteprime non sono cliccabili. Münger, Dr. Max e Inspirations non hanno ancora immagini (riquadro grigio).
-- Pagina Waso: scheda con 6 dati, titolo su due righe, testo diviso in due, galleria con immagini a tutta larghezza e coppie affiancate. È provvisoria: Alibek preparerà una pagina ad hoc per ogni progetto e la manderà.
+- Pagina Waso: scheda con 6 dati su 6 colonne allineate ai margini e alla griglia della home (ogni colonna della home divisa in due), titolo su due righe, testo diviso in due, galleria con immagini a tutta larghezza e coppie affiancate. È provvisoria: Alibek preparerà una pagina ad hoc per ogni progetto e la manderà.
 
 ### Versione mobile (sotto 760 px di larghezza), dal mockup di Alibek
 - Misure prese dal mockup in proporzione alla larghezza dello schermo (vw), confrontate al pixel.
@@ -67,7 +67,7 @@ I browser tengono in memoria `style.css`, `main.js` e `projects.js` per circa 10
 ### Prove in corso (dicembre 2026): dark mode, cursore, parallasse
 - Tutto in `fx.css` e `fx.js`, caricati nelle tre pagine HTML. Le prove non toccano `style.css` e `main.js`.
 - Dark mode: bottone al centro dell'header (cerchio diviso a metà); la scelta resta ricordata dal browser.
-- Cursore (solo con il mouse): cerchio pieno nero (bianco in dark mode) che si ingrandisce un poco sopra testi, link e immagini, comprese la riga di anteprime e le copertine cliccabili. Niente scritte e niente negativo (provati e tolti). La variante con lente sfumata è stata provata e tolta.
+- Cursore (solo con il mouse): cerchio pieno nero (bianco in dark mode), 14 px, che si ingrandisce appena (20 px su testi e immagini, 24 px sui link) sopra testi, link e immagini, comprese la riga di anteprime e le copertine cliccabili. Niente scritte e niente negativo (provati e tolti). La variante con lente sfumata è stata provata e tolta.
 - I testi dell'header restano sempre neri al passaggio del mouse (in `style.css`).
 - Scorrimento: testi e blocchi entrano salendo piano; le immagini scorrono un poco dentro la loro cornice; i titoli grandi vanno un filo più lenti.
 - `?fx=off` all'indirizzo mostra il sito senza le prove (`?fx=on` le rimette).

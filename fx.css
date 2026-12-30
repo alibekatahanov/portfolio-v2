@@ -47,8 +47,8 @@ html.fx-cursor, html.fx-cursor * { cursor: none !important; }
 html.dark .cursor__dot { background: #fff; }   /* in dark mode bianco, altrimenti non si vedrebbe */
 
 /* sopra testi, link e immagini il cerchio cresce un poco */
-.cursor.on-text .cursor__dot, .cursor.on-media .cursor__dot { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
-.cursor.on-link .cursor__dot { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+.cursor.on-text .cursor__dot, .cursor.on-media .cursor__dot { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
+.cursor.on-link .cursor__dot { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
 .cursor.on-down .cursor__dot { transform: scale(.85); }
 
 
