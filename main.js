@@ -273,6 +273,15 @@ function initProject() {
   if (t2) t2.textContent = sentences.slice(half).join("").trim();
   if (!t1.textContent) t1.remove();
   if (t2 && !t2.textContent) t2.remove();
+
+  // in fondo: progetto precedente e successivo (in giro: dopo l'ultimo torna il primo)
+  const i = projects.indexOf(p), n = projects.length;
+  const prev = projects[(i - 1 + n) % n], next = projects[(i + 1) % n];
+  document.querySelector(".end").outerHTML = `
+    <nav class="p-nav" aria-label="Other projects">
+      <a href="${prev.href}"><span>Previous</span>${prev.name}</a>
+      <a href="${next.href}"><span>Next</span>${next.name}</a>
+    </nav>`;
 }
 
 if (page === "home") initHome();

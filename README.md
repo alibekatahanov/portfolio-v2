@@ -41,7 +41,8 @@ I browser tengono in memoria `style.css`, `main.js` e `projects.js` per circa 10
 - Riga di anteprime (home e About): tutte della stessa misura, scorre sempre, anche col mouse sopra; si trascina a destra o a sinistra e, lasciata, rallenta con inerzia fino a tornare alla velocità normale. Dopo un trascinamento il clic non apre il progetto.
 - Ordine dei progetti: Guido Gobino, Waso, Münger, Fiamma, AlManshiyah, Sport e Salute, Dr. Max, Exhibition Stands, Encuentro, Symbiotic Stories, Visual Diary, Inspirations.
 - Tutti i progetti con immagini hanno la loro pagina (vedi sotto).
-- Pagina Waso: scheda con 6 dati su 6 colonne allineate ai margini e alla griglia della home (ogni colonna della home divisa in due), titolo su due righe, testo diviso in due, galleria con immagini a tutta larghezza e coppie affiancate. È provvisoria: Alibek preparerà una pagina ad hoc per ogni progetto e la manderà.
+- Pagina progetto: scheda dati su una griglia di 8 colonne da 12.5vw (le due laterali vuote), ogni dato centrato nella sua colonna; con meno dati restano centrati (mockup di Alibek). In fondo: progetto precedente e successivo, in giro.
+- Pagina Waso: titolo su due righe, testo diviso in due, galleria con immagini a tutta larghezza e coppie affiancate. È provvisoria: Alibek preparerà una pagina ad hoc per ogni progetto e la manderà.
 
 ### Progetti del vecchio sito (dicembre 2026), in attesa dei nuovi
 - Tutti i progetti con immagini hanno la loro pagina: Guido Gobino, Waso, Fiamma, Oreo Deli (aggiunto dal vecchio sito), AlManshiyah, Sport e Salute, Exhibition Stands, Encuentro, Symbiotic Stories, Visual Diary. Testi, schede e immagini vengono dal vecchio sito (`projects.js`).
