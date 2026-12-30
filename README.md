@@ -30,10 +30,11 @@ I browser tengono in memoria `style.css`, `main.js` e `projects.js` per circa 10
 ### Sito pubblico (dal 30 dicembre 2026)
 - Il nuovo sito è online su https://alibekatahanov.xyz, dal repository `alibekatahanov.github.io` (ramo `main`). Il sito precedente è salvato nel ramo `sito-precedente` dello stesso repository.
 - portfolio-v2 resta come bozza per le prove, su https://alibekatahanov.xyz/portfolio-v2/, esclusa dai motori di ricerca.
-- Per pubblicare una modifica già provata qui: copiare in `alibekatahanov.github.io` i file cambiati (`index.html`, `info.html`, `project.html`, `main.js`, `style.css`, `fx.css`, `fx.js`, `projects.js`, `img/`, `docs/`), togliendo dalle pagine HTML la riga `<meta name="robots" content="noindex, nofollow">`. Non toccare lì `CNAME` (lega il dominio), `robots.txt` e `sitemap.xml` (da aggiornare se cambiano i progetti).
+- Per pubblicare una modifica già provata qui: copiare in `alibekatahanov.github.io` i file cambiati (`index.html`, `info.html`, `project.html`, `main.js`, `style.css`, `fx.css`, `fx.js`, `projects.js`, `img/`, `docs/`, icone e `og-image.jpg`), togliendo dalle pagine HTML la riga `<meta name="robots" content="noindex, nofollow">`. Non toccare lì `CNAME` (lega il dominio), `robots.txt` e `sitemap.xml` (da aggiornare se cambiano i progetti).
 - `tools/build.ps1` (sul computer di Alibek) rigenera `projects.js` ma legge male le misure di alcuni `.webp` e `.mp4`: va corretto prima di riusarlo.
 - Descrizione del sito (Google e anteprima del link), scelta da Alibek: "Retail, interior and exhibition design by Alibek Atahanov, from scalable store formats to site-specific concepts and bespoke furniture." Nelle tre pagine HTML, con i dati `og:` per l'anteprima.
-- Da fare: immagine dell'anteprima (1200 × 630, poi `og:image` e `twitter:card` = `summary_large_image`) e icona del sito, quando Alibek manda il materiale.
+- Anteprima del link: `og-image.jpg` (1200 × 630, nome e "Spatial Designer" su bianco, da Alibek).
+- Icona del sito (viso sorridente su cerchio verde, da Alibek): `icon.svg`, più `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png` (180, su bianco), `icon-192.png`, `icon-512.png` e `site.webmanifest`. Le misure in PNG sono ricavate dall'SVG.
 
 ### Dove si trova la bozza
 - Bozza: https://alibekatahanov.xyz/portfolio-v2/ (GitHub Pages, ramo `main`).
