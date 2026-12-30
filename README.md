@@ -23,12 +23,19 @@ I browser tengono in memoria `style.css`, `main.js` e `projects.js` per circa 10
 - Scrive in italiano: rispondere in italiano. I testi del sito sono in inglese.
 - Manda mockup come screenshot: seguirli da vicino (misure in proporzione alla larghezza dello schermo, vw).
 - Dopo ogni modifica: controllare le pagine nel browser (Playwright, da computer e da telefono), aggiornare il numero di versione, salvare su `main` e verificare che il link online sia aggiornato.
-- Non modificare il repository del sito attuale (`alibekatahanov.github.io`): si legge soltanto.
+- Le prove si fanno qui, su portfolio-v2. Il sito pubblico si aggiorna solo quando Alibek lo chiede (vedi "Sito pubblico" sotto).
 
 ## Riepilogo del lavoro (per riprendere in una nuova sessione)
 
-### Dove si trova
-- Online: https://alibekatahanov.xyz/portfolio-v2/ (GitHub Pages, ramo `main`). Il sito attuale resta su alibekatahanov.xyz, dal repository `alibekatahanov.github.io`.
+### Sito pubblico (dal 30 dicembre 2026)
+- Il nuovo sito è online su https://alibekatahanov.xyz, dal repository `alibekatahanov.github.io` (ramo `main`). Il sito precedente è salvato nel ramo `sito-precedente` dello stesso repository.
+- portfolio-v2 resta come bozza per le prove, su https://alibekatahanov.xyz/portfolio-v2/, esclusa dai motori di ricerca.
+- Per pubblicare una modifica già provata qui: copiare in `alibekatahanov.github.io` i file cambiati (`index.html`, `info.html`, `project.html`, `main.js`, `style.css`, `fx.css`, `fx.js`, `projects.js`, `img/`, `docs/`), togliendo dalle pagine HTML la riga `<meta name="robots" content="noindex, nofollow">`. Non toccare lì `CNAME` (lega il dominio), `robots.txt` e `sitemap.xml` (da aggiornare se cambiano i progetti).
+- `tools/build.ps1` (sul computer di Alibek) rigenera `projects.js` ma legge male le misure di alcuni `.webp` e `.mp4`: va corretto prima di riusarlo.
+- Da fare: anteprima del link (immagine 1200 × 630 e descrizione) e icona del sito, quando Alibek manda il materiale.
+
+### Dove si trova la bozza
+- Bozza: https://alibekatahanov.xyz/portfolio-v2/ (GitHub Pages, ramo `main`).
 - Le modifiche si pubblicano salvando su `main`: il link si aggiorna in circa un minuto.
 
 ### Versione attuale (terza, aggiornata), dai mockup di Alibek
