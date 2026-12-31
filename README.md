@@ -71,7 +71,8 @@ Dopo ogni modifica a progetti, `main.js` o numeri di versione: `node tools/pages
 - La galleria degli altri progetti si compone da sola in base alle proporzioni: una riga grande (orizzontale 2:1, o panoramica intera) alternata a un gruppo (2 orizzontali 16:9, 2 quadrate, 3 verticali 4:5). Il secondo paragrafo va dopo le prime due righe.
 - Testo "TBA" (Oreo Deli, Sport e Salute): non si mostra.
 - Symbiotic Stories: nel vecchio sito testo, Competition e Result sono quelli di Encuentro, quindi qui sono nascosti finché non arrivano quelli giusti.
-- About: i tre paragrafi del vecchio sito al posto del lorem ipsum. In home il paragrafo lorem ipsum sotto la riga di anteprime è stato tolto.
+- Testi rivisti da Alibek (31 dicembre 2026): presentazione della home, i due paragrafi di About e i servizi (due paragrafi ciascuno, senza più l'elenco "Includes").
+- About: prima i tre paragrafi del vecchio sito al posto del lorem ipsum, ora i testi rivisti. In home il paragrafo lorem ipsum sotto la riga di anteprime è stato tolto.
 
 ### Versione mobile (sotto 760 px di larghezza), dal mockup di Alibek
 - Misure prese dal mockup in proporzione alla larghezza dello schermo (vw), confrontate al pixel.
